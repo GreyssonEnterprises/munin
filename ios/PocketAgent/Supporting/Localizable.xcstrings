@@ -1,0 +1,1347 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Activity Log" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Activity Log" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registro de actividad" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "गतिविधि लॉग" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Registro de atividade" } }
+      }
+    },
+    "Add Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add Provider" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agregar proveedor" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रदाता जोड़ें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionar provedor" } }
+      }
+    },
+    "AI Providers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AI Providers" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Proveedores de IA" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "AI प्रदाता" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Provedores de IA" } }
+      }
+    },
+    "Allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अनुमति दें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir" } }
+      }
+    },
+    "Allow This Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow This Time" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir esta vez" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस बार अनुमति दें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir desta vez" } }
+      }
+    },
+    "Always Allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Always Allow" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siempre permitir" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "हमेशा अनुमति दें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sempre permitir" } }
+      }
+    },
+    "API key input" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "API key input" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Campo de clave API" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "API कुंजी इनपुट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Campo de chave API" } }
+      }
+    },
+    "API Key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "API Key" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Clave API" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "API कुंजी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Chave API" } }
+      }
+    },
+    "API keys are stored securely in the iOS Keychain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "API keys are stored securely in the iOS Keychain." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las claves API se almacenan de forma segura en el Keychain de iOS." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "API कुंजियाँ iOS Keychain में सुरक्षित रूप से संग्रहीत हैं।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As chaves API são armazenadas com segurança no Keychain do iOS." } }
+      }
+    },
+    "Ask" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ask" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Preguntar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "पूछें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perguntar" } }
+      }
+    },
+    "Ask anything..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ask anything..." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pregunta cualquier cosa..." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कुछ भी पूछें..." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pergunte qualquer coisa..." } }
+      }
+    },
+    "Automation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Automation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Automatización" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "स्वचालन" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Automação" } }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रद्द करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
+      }
+    },
+    "Capture" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Capture" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Capturar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कैप्चर करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Capturar" } }
+      }
+    },
+    "Chat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Chat" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "चैट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Chat" } }
+      }
+    },
+    "Chats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chats" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Chats" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "चैट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conversas" } }
+      }
+    },
+    "Daily Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily Time" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hora diaria" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "दैनिक समय" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Horário diário" } }
+      }
+    },
+    "Date & Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Date & Time" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Fecha y hora" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "दिनांक और समय" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Data e hora" } }
+      }
+    },
+    "Default Model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default Model" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Modelo predeterminado" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "डिफ़ॉल्ट मॉडल" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Modelo padrão" } }
+      }
+    },
+    "Delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "हटाएँ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Excluir" } }
+      }
+    },
+    "Delete Memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete Memory" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar memoria" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "मेमोरी हटाएँ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Excluir memória" } }
+      }
+    },
+    "Deny" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Deny" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Denegar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अस्वीकार करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Negar" } }
+      }
+    },
+    "Edit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "संपादित करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Editar" } }
+      }
+    },
+    "Edit Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit Provider" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar proveedor" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रदाता संपादित करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Editar provedor" } }
+      }
+    },
+    "Memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Memoria" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "मेमोरी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Memória" } }
+      }
+    },
+    "Memories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memories" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Memorias" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "मेमोरी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Memórias" } }
+      }
+    },
+    "Message input" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Message input" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Campo de mensaje" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "संदेश इनपुट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Campo de mensagem" } }
+      }
+    },
+    "New Conversation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New Conversation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva conversación" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "नई बातचीत" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nova conversa" } }
+      }
+    },
+    "New Scheduled Task" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New Scheduled Task" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva tarea programada" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "नया निर्धारित कार्य" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nova tarefa agendada" } }
+      }
+    },
+    "No activity logged yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No activity logged yet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay actividad registrada." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अभी तक कोई गतिविधि दर्ज नहीं की गई।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma atividade registrada ainda." } }
+      }
+    },
+    "No AI Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No AI Provider" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin proveedor de IA" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कोई AI प्रदाता नहीं" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum provedor de IA" } }
+      }
+    },
+    "No Conversations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Conversations" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin conversaciones" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कोई बातचीत नहीं" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma conversa" } }
+      }
+    },
+    "Paste your API key here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paste your API key here" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pega tu clave API aquí" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "यहाँ अपनी API कुंजी पेस्ट करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cole sua chave API aqui" } }
+      }
+    },
+    "Permissions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Permissions" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permisos" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अनुमतियाँ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permissões" } }
+      }
+    },
+    "Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Privacidad" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "गोपनीयता" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Privacidade" } }
+      }
+    },
+    "Prompt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prompt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instrucción" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रॉम्प्ट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Prompt" } }
+      }
+    },
+    "Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Provider" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Proveedor" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रदाता" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Provedor" } }
+      }
+    },
+    "Run At" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Run At" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ejecutar en" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस समय चलाएँ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Executar em" } }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guardar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salvar" } }
+      }
+    },
+    "Save Failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save Failed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Error al guardar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजने में विफल" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falha ao salvar" } }
+      }
+    },
+    "Schedule Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Schedule Type" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tipo de programación" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "शेड्यूल प्रकार" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tipo de agendamento" } }
+      }
+    },
+    "Scheduled Tasks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scheduled Tasks" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tareas programadas" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "निर्धारित कार्य" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tarefas agendadas" } }
+      }
+    },
+    "Search memories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search memories" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar memorias" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "मेमोरी खोजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar memórias" } }
+      }
+    },
+    "Send message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Send message" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Enviar mensaje" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "संदेश भेजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enviar mensagem" } }
+      }
+    },
+    "Set up a provider in Settings to start chatting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Set up a provider in Settings to start chatting." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configura un proveedor en Ajustes para comenzar a chatear." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "चैट शुरू करने के लिए सेटिंग में एक प्रदाता सेट करें।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configure um provedor nas Configurações para começar a conversar." } }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सेटिंग" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configurações" } }
+      }
+    },
+    "Task" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Task" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tarea" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कार्य" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tarefa" } }
+      }
+    },
+    "Tap + to start your first conversation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap + to start your first conversation." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca + para iniciar tu primera conversación." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपनी पहली बातचीत शुरू करने के लिए + दबाएँ।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em + para iniciar sua primeira conversa." } }
+      }
+    },
+    "Test Connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Test Connection" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probar conexión" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कनेक्शन परीक्षण करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testar conexão" } }
+      }
+    },
+    "Testing…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Testing…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probando…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "परीक्षण हो रहा है…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
+      }
+    },
+    "This memory will be permanently removed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This memory will be permanently removed." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta memoria se eliminará permanentemente." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "यह मेमोरी स्थायी रूप से हटा दी जाएगी।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Esta memória será removida permanentemente." } }
+      }
+    },
+    "Thinking…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thinking…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pensando…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सोच रहा है…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pensando…" } }
+      }
+    },
+    "Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Title" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Título" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "शीर्षक" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Título" } }
+      }
+    },
+    "Vault memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault memory" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Memoria en bóveda" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉल्ट मेमोरी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Memória no cofre" } }
+      }
+    },
+    "Vault Only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault Only" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo bóveda" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "केवल वॉल्ट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Somente cofre" } }
+      }
+    },
+    "Voice input" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice input" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Entrada de voz" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉइस इनपुट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrada de voz" } }
+      }
+    },
+    "Weekly Schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weekly Schedule" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Horario semanal" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "साप्ताहिक कार्यक्रम" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agenda semanal" } }
+      }
+    },
+    "About" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acerca de" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "के बारे में" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sobre" } }
+      }
+    },
+    "Access count" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Access count" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Número de accesos" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "पहुँच गणना" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contagem de acessos" } }
+      }
+    },
+    "Active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activo" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सक्रिय" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativo" } }
+      }
+    },
+    "An API key is required to save." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "An API key is required to save." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se requiere una clave API para guardar." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजने के लिए API कुंजी आवश्यक है।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uma chave API é necessária para salvar." } }
+      }
+    },
+    "Behavior" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Behavior" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comportamiento" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "व्यवहार" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Comportamento" } }
+      }
+    },
+    "Both providers offer excellent AI assistants. Pick the one you have an account with." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Both providers offer excellent AI assistants. Pick the one you have an account with." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ambos proveedores ofrecen excelentes asistentes de IA. Elige el que tengas cuenta." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "दोनों प्रदाता बेहतरीन AI असिस्टेंट देते हैं। जिसका आपके पास खाता है वो चुनें।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ambos os provedores oferecem ótimos assistentes de IA. Escolha o que você tem conta." } }
+      }
+    },
+    "Build" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Build" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Compilación" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "बिल्ड" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Build" } }
+      }
+    },
+    "Choose Your AI Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Your AI Provider" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige tu proveedor de IA" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपना AI प्रदाता चुनें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha seu provedor de IA" } }
+      }
+    },
+    "Connection failed. Check your API key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connection failed. Check your API key." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conexión fallida. Verifica tu clave API." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कनेक्शन विफल। अपनी API कुंजी जाँचें।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conexão falhou. Verifique sua chave API." } }
+      }
+    },
+    "Connection successful." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connection successful." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conexión exitosa." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कनेक्शन सफल।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conexão bem-sucedida." } }
+      }
+    },
+    "Content" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Content" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Contenido" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सामग्री" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conteúdo" } }
+      }
+    },
+    "Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "जारी रखें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } }
+      }
+    },
+    "Created" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Created" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Creado" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "बनाया गया" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Criado" } }
+      }
+    },
+    "Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "विवरण" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Detalhes" } }
+      }
+    },
+    "Enter Your API Key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter Your API Key" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingresa tu clave API" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपनी API कुंजी दर्ज करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite sua chave API" } }
+      }
+    },
+    "Get Started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Get Started" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comenzar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "शुरू करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar" } }
+      }
+    },
+    "GitHub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "GitHub" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "GitHub" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "GitHub" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "GitHub" } }
+      }
+    },
+    "Importance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Importance" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Importancia" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "महत्त्व" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Importância" } }
+      }
+    },
+    "Last accessed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last accessed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Último acceso" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अंतिम पहुँच" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Último acesso" } }
+      }
+    },
+    "Listening…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listening…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escuchando…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सुन रहा है…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ouvindo…" } }
+      }
+    },
+    "Loading providers…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading providers…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando proveedores…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रदाता लोड हो रहे हैं…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando provedores…" } }
+      }
+    },
+    "No providers configured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No providers configured" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin proveedores configurados" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कोई प्रदाता कॉन्फ़िगर नहीं किया गया" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum provedor configurado" } }
+      }
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aceptar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "ठीक है" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
+    },
+    "Munin is ready to help. Here are a few things you can ask:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Munin is ready to help. Here are a few things you can ask:" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Munin está listo para ayudar. Aquí hay algunas cosas que puedes preguntar:" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Munin मदद के लिए तैयार है। यहाँ कुछ चीज़ें हैं जो आप पूछ सकते हैं:" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Munin está pronto para ajudar. Aqui estão algumas coisas que você pode perguntar:" } }
+      }
+    },
+    "Requesting permission…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Requesting permission…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solicitando permiso…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अनुमति माँगी जा रही है…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Solicitando permissão…" } }
+      }
+    },
+    "Running…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Running…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ejecutando…" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "चल रहा है…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Executando…" } }
+      }
+    },
+    "Shows a microphone button in the chat bar for dictating messages." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows a microphone button in the chat bar for dictating messages." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Muestra un botón de micrófono en la barra de chat para dictar mensajes." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "संदेश लिखवाने के लिए चैट बार में माइक्रोफ़ोन बटन दिखाता है।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra um botão de microfone na barra de chat para ditar mensagens." } }
+      }
+    },
+    "Source conversation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Source conversation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conversación fuente" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "स्रोत बातचीत" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conversa de origem" } }
+      }
+    },
+    "Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Type" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tipo" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रकार" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tipo" } }
+      }
+    },
+    "Vault" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bóveda" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉल्ट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cofre" } }
+      }
+    },
+    "Vault memories are never forgotten and always included in context." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault memories are never forgotten and always included in context." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las memorias en bóveda nunca se olvidan y siempre se incluyen en el contexto." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉल्ट मेमोरी कभी नहीं भूली जाती और हमेशा संदर्भ में शामिल होती है।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Memórias no cofre nunca são esquecidas e sempre incluídas no contexto." } }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Versión" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "संस्करण" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Versão" } }
+      }
+    },
+    "Voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Voz" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आवाज़" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Voz" } }
+      }
+    },
+    "Voice Input" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice Input" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Entrada de Voz" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉइस इनपुट" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrada de Voz" } }
+      }
+    },
+    "Voice input requires both Microphone and Speech Recognition permissions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice input requires both Microphone and Speech Recognition permissions." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La entrada de voz requiere permisos de Micrófono y Reconocimiento de voz." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वॉइस इनपुट के लिए माइक्रोफ़ोन और वाक् पहचान दोनों की अनुमति चाहिए।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A entrada de voz requer permissões de Microfone e Reconhecimento de Voz." } }
+      }
+    },
+    "Welcome to Munin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome to\nMunin" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bienvenido a\nMunin" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Munin में\nआपका स्वागत है" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bem-vindo ao\nMunin" } }
+      }
+    },
+    "Your personal AI assistant that lives on your phone. It can search the web, set reminders, read your calendar, and more — all privately, with your own API key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your personal AI assistant that lives on your phone. It can search the web, set reminders, read your calendar, and more — all privately, with your own API key." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu asistente de IA personal que vive en tu teléfono. Puede buscar en la web, crear recordatorios, leer tu calendario y más — todo en privado, con tu propia clave API." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपका व्यक्तिगत AI असिस्टेंट जो आपके फ़ोन में रहता है। यह वेब खोज सकता है, रिमाइंडर सेट कर सकता है, कैलेंडर पढ़ सकता है और बहुत कुछ — सब कुछ निजी तरीके से, आपकी अपनी API कुंजी से।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu assistente de IA pessoal que vive no seu telefone. Ele pode pesquisar na web, criar lembretes, ler seu calendário e muito mais — tudo com privacidade, com sua própria chave API." } }
+      }
+    },
+    "You're All Set!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You're All Set!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Todo listo!" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सब तैयार है!" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tudo pronto!" } }
+      }
+    },
+    "A key is needed to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A key is needed to continue." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se necesita una clave para continuar." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "जारी रखने के लिए कुंजी चाहिए।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uma chave é necessária para continuar." } }
+      }
+    },
+    "Connection successful!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connection successful!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Conexión exitosa!" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कनेक्शन सफल!" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conexão bem-sucedida!" } }
+      }
+    },
+    "Current Usage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current Usage" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Uso actual" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "वर्तमान उपयोग" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uso atual" } }
+      }
+    },
+    "Daily Limit (USD)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily Limit (USD)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite diario (USD)" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "दैनिक सीमा (USD)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite diário (USD)" } }
+      }
+    },
+    "Daily spending limit in US dollars" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily spending limit in US dollars" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite de gasto diario en dólares" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अमेरिकी डॉलर में दैनिक व्यय सीमा" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite de gasto diário em dólares americanos" } }
+      }
+    },
+    "Default model: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default model: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Modelo predeterminado: %@" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "डिफ़ॉल्ट मॉडल: %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Modelo padrão: %@" } }
+      }
+    },
+    "Limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Limits" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límites" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सीमाएँ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limites" } }
+      }
+    },
+    "Limits saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Limits saved." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límites guardados." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सीमाएँ सहेज ली गईं।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limites salvos." } }
+      }
+    },
+    "Loading\u2026" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading\u2026" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando\u2026" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "लोड हो रहा है\u2026" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando\u2026" } }
+      }
+    },
+    "Monthly Limit (USD)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly Limit (USD)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite mensual (USD)" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "मासिक सीमा (USD)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite mensal (USD)" } }
+      }
+    },
+    "Monthly spending limit in US dollars" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly spending limit in US dollars" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite de gasto mensual en dólares" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अमेरिकी डॉलर में मासिक व्यय सीमा" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite de gasto mensal em dólares americanos" } }
+      }
+    },
+    "No limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No limit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin límite" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कोई सीमा नहीं" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem limite" } }
+      }
+    },
+    "No usage recorded yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No usage recorded yet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay uso registrado." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अभी तक कोई उपयोग दर्ज नहीं।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum uso registrado ainda." } }
+      }
+    },
+    "Recent Calls" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recent Calls" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Llamadas recientes" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "हाल की कॉल" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Chamadas recentes" } }
+      }
+    },
+    "Save Limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save Limits" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guardar límites" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सीमाएँ सहेजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salvar limites" } }
+      }
+    },
+    "Save spending limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save spending limits" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guardar límites de gasto" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "व्यय सीमाएँ सहेजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salvar limites de gasto" } }
+      }
+    },
+    "Search the web for the latest AI news" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search the web for the latest AI news" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca en la web las últimas noticias de IA" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "नवीनतम AI समाचार के लिए वेब खोजें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquise na web as últimas notícias de IA" } }
+      }
+    },
+    "Set a reminder for tomorrow at 9am" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Set a reminder for tomorrow at 9am" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pon un recordatorio para mañana a las 9am" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कल सुबह 9 बजे के लिए रिमाइंडर सेट करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Defina um lembrete para amanhã às 9h" } }
+      }
+    },
+    "Set to 0 or leave blank to disable a limit. Requests over the limit will be blocked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Set to 0 or leave blank to disable a limit. Requests over the limit will be blocked." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Establece 0 o deja en blanco para desactivar un límite. Las solicitudes que superen el límite serán bloqueadas." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सीमा निष्क्रिय करने के लिए 0 सेट करें या खाली छोड़ें। सीमा से अधिक अनुरोध अवरुद्ध हो जाएंगे।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Defina como 0 ou deixe em branco para desativar. Solicitações acima do limite serão bloqueadas." } }
+      }
+    },
+    "Shows estimated API cost for this conversation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows estimated API cost for this conversation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Muestra el costo estimado de API para esta conversación" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस बातचीत के लिए अनुमानित API लागत दिखाता है" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra o custo estimado de API para esta conversa" } }
+      }
+    },
+    "Skip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Omitir" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "छोड़ें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular" } }
+      }
+    },
+    "Spending Guard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Spending Guard" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Control de gastos" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "व्यय नियंत्रण" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Controle de gastos" } }
+      }
+    },
+    "This Month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This Month" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este mes" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस महीने" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este mês" } }
+      }
+    },
+    "This Week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This Week" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta semana" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस सप्ताह" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Esta semana" } }
+      }
+    },
+    "Today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hoy" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje" } }
+      }
+    },
+    "Weekly Limit (USD)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weekly Limit (USD)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite semanal (USD)" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "साप्ताहिक सीमा (USD)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite semanal (USD)" } }
+      }
+    },
+    "Weekly spending limit in US dollars" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weekly spending limit in US dollars" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite de gasto semanal en dólares" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अमेरिकी डॉलर में साप्ताहिक व्यय सीमा" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limite de gasto semanal em dólares americanos" } }
+      }
+    },
+    "What meetings do I have this week?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What meetings do I have this week?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Qué reuniones tengo esta semana?" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इस सप्ताह मेरी कौन सी मीटिंग हैं?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quais reuniões tenho esta semana?" } }
+      }
+    },
+    "What's the weather like today?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What's the weather like today?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo está el clima hoy?" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज मौसम कैसा है?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como está o tempo hoje?" } }
+      }
+    },
+    "%@ API Key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ API Key" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Clave API de %@" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "%@ API कुंजी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Chave API de %@" } }
+      }
+    },
+    "Before You Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Before You Continue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Antes de continuar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "जारी रखने से पहले" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Antes de continuar" } }
+      }
+    },
+    "Cancels the operation without sharing any data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancels the operation without sharing any data" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancela la operación sin compartir ningún dato" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "कोई डेटा साझा किए बिना ऑपरेशन रद्द करता है" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancela a operação sem compartilhar nenhum dado" } }
+      }
+    },
+    "Continue to next step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue to next step" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar al siguiente paso" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अगले चरण पर जारी रखें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar para o próximo passo" } }
+      }
+    },
+    "Get started with Munin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Get started with Munin" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comenzar con Munin" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Munin के साथ शुरू करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar com o Munin" } }
+      }
+    },
+    "I Understand, Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I Understand, Continue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Entendido, continuar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "समझ गया, जारी रखें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entendi, continuar" } }
+      }
+    },
+    "No internet connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No internet connection" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin conexión a internet" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "इंटरनेट कनेक्शन नहीं है" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem conexão com a internet" } }
+      }
+    },
+    "Offline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Offline" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin conexión" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "ऑफ़लाइन" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem conexão" } }
+      }
+    },
+    "Munin does not store or transmit your data for any other purpose." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Munin does not store or transmit your data for any other purpose." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Munin no almacena ni transmite tus datos para ningún otro propósito." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Munin आपका डेटा किसी अन्य उद्देश्य के लिए संग्रहीत या प्रसारित नहीं करता।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Munin não armazena nem transmite seus dados para nenhum outro propósito." } }
+      }
+    },
+    "Skip onboarding" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip onboarding" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Omitir introducción" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "ऑनबोर्डिंग छोड़ें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular introdução" } }
+      }
+    },
+    "What will be shared" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What will be shared" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Qué se compartirá" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "क्या साझा किया जाएगा" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que será compartilhado" } }
+      }
+    },
+    "You can review privacy settings in Settings > Privacy." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can review privacy settings in Settings > Privacy." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes revisar la configuración de privacidad en Ajustes > Privacidad." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आप सेटिंग > गोपनीयता में गोपनीयता सेटिंग देख सकते हैं।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você pode revisar as configurações de privacidade em Configurações > Privacidade." } }
+      }
+    },
+    "Your key stays on your device only. It\u2019s stored securely in the iOS Keychain and never sent anywhere except %@\u2019s servers." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your key stays on your device only. It\u2019s stored securely in the iOS Keychain and never sent anywhere except %@\u2019s servers." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu clave solo permanece en tu dispositivo. Se almacena de forma segura en el Keychain de iOS y nunca se env\u00eda a ning\u00fan lugar excepto a los servidores de %@." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपकी कुंजी केवल आपके डिवाइस पर रहती है। यह iOS Keychain में सुरक्षित रूप से संग्रहीत है और %@ के सर्वर के अलावा कहीं नहीं भेजी जाती।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua chave fica apenas no seu dispositivo. Ela \u00e9 armazenada com seguran\u00e7a no Keychain do iOS e nunca \u00e9 enviada para nenhum lugar, exceto para os servidores de %@." } }
+      }
+    },
+    "Additional details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Additional details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles adicionales" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अतिरिक्त विवरण" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Detalhes adicionais" } }
+      }
+    },
+    "Additional details (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Additional details (optional)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles adicionales (opcional)" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अतिरिक्त विवरण (वैकल्पिक)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Detalhes adicionais (opcional)" } }
+      }
+    },
+    "Describe the problem\u2026" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Describe the problem\u2026" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Describe el problema\u2026" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "समस्या का वर्णन करें\u2026" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Descreva o problema\u2026" } }
+      }
+    },
+    "Optional explanation of the reported issue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Optional explanation of the reported issue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explicaci\u00f3n opcional del problema reportado" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रिपोर्ट की गई समस्या की वैकल्पिक व्याख्या" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Explica\u00e7\u00e3o opcional do problema relatado" } }
+      }
+    },
+    "Report category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Report category" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Categor\u00eda del reporte" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रिपोर्ट श्रेणी" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Categoria do relat\u00f3rio" } }
+      }
+    },
+    "Report Content" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Report Content" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reportar contenido" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सामग्री रिपोर्ट करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Relatar conte\u00fado" } }
+      }
+    },
+    "Report submitted successfully" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Report submitted successfully" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reporte enviado con \u00e9xito" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रिपोर्ट सफलतापूर्वक सबमिट की गई" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Relat\u00f3rio enviado com sucesso" } }
+      }
+    },
+    "Report Submitted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Report Submitted" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reporte enviado" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रिपोर्ट सबमिट की गई" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Relat\u00f3rio enviado" } }
+      }
+    },
+    "Reports are stored on-device only. No data is sent to any server." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reports are stored on-device only. No data is sent to any server." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los reportes se almacenan solo en el dispositivo. No se env\u00eda ningún dato a ning\u00fan servidor." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "रिपोर्ट केवल डिवाइस पर संग्रहीत की जाती हैं। किसी सर्वर को कोई डेटा नहीं भेजा जाता।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os relat\u00f3rios s\u00e3o armazenados apenas no dispositivo. Nenhum dado \u00e9 enviado a qualquer servidor." } }
+      }
+    },
+    "Submit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Submit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Enviar" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "सबमिट करें" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enviar" } }
+      }
+    },
+    "Thank you for helping improve AI safety." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thank you for helping improve AI safety." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gracias por ayudar a mejorar la seguridad de la IA." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "AI सुरक्षा सुधारने में मदद करने के लिए धन्यवाद।" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Obrigado por ajudar a melhorar a seguran\u00e7a da IA." } }
+      }
+    },
+    "What\u2019s the issue?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What\u2019s the issue?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "\u00bfCu\u00e1l es el problema?" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "समस्या क्या है?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Qual \u00e9 o problema?" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

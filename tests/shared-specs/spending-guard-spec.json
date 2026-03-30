@@ -1,0 +1,188 @@
+{
+  "spec_name": "spending_guard",
+  "version": "1.0.0",
+  "description": "Cross-platform spending guard and model pricing test cases. Validates cost calculation, limit enforcement, and period boundaries.",
+  "pricing_table": {
+    "gpt-4o": {"input_per_1k": 0.005, "output_per_1k": 0.015},
+    "gpt-4o-mini": {"input_per_1k": 0.00015, "output_per_1k": 0.0006},
+    "gpt-4-turbo": {"input_per_1k": 0.01, "output_per_1k": 0.03},
+    "gpt-3.5-turbo": {"input_per_1k": 0.0005, "output_per_1k": 0.0015},
+    "claude-opus-4-20250514": {"input_per_1k": 0.015, "output_per_1k": 0.075},
+    "claude-sonnet-4-20250514": {"input_per_1k": 0.003, "output_per_1k": 0.015},
+    "claude-haiku-3-5-20241022": {"input_per_1k": 0.0008, "output_per_1k": 0.004},
+    "_fallback": {"input_per_1k": 0.005, "output_per_1k": 0.015}
+  },
+  "test_cases": [
+    {
+      "test_name": "cost_calculation_gpt4o",
+      "description": "GPT-4o: 1000 input + 500 output tokens",
+      "input": {
+        "model_id": "gpt-4o",
+        "tokens_in": 1000,
+        "tokens_out": 500
+      },
+      "expected_output": {
+        "cost_usd": 0.0125,
+        "breakdown": "input: (1000/1000)*0.005 = 0.005, output: (500/1000)*0.015 = 0.0075"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "cost_calculation_claude_opus",
+      "description": "Claude Opus: 2000 input + 1000 output tokens",
+      "input": {
+        "model_id": "claude-opus-4-20250514",
+        "tokens_in": 2000,
+        "tokens_out": 1000
+      },
+      "expected_output": {
+        "cost_usd": 0.105,
+        "breakdown": "input: (2000/1000)*0.015 = 0.03, output: (1000/1000)*0.075 = 0.075"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "cost_calculation_mini_model",
+      "description": "GPT-4o-mini: very cheap model, 5000 input + 2000 output",
+      "input": {
+        "model_id": "gpt-4o-mini",
+        "tokens_in": 5000,
+        "tokens_out": 2000
+      },
+      "expected_output": {
+        "cost_usd": 0.00195,
+        "breakdown": "input: (5000/1000)*0.00015 = 0.00075, output: (2000/1000)*0.0006 = 0.0012"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "unknown_model_uses_fallback",
+      "description": "Unknown model falls back to GPT-4o pricing",
+      "input": {
+        "model_id": "some-unknown-model-v99",
+        "tokens_in": 1000,
+        "tokens_out": 1000
+      },
+      "expected_output": {
+        "cost_usd": 0.02,
+        "breakdown": "Fallback pricing: input 0.005 + output 0.015 = 0.02"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "zero_tokens",
+      "description": "Zero tokens produce zero cost",
+      "input": {
+        "model_id": "gpt-4o",
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      "expected_output": {
+        "cost_usd": 0.0
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "daily_limit_allowed",
+      "description": "Spend check passes when under daily limit",
+      "input": {
+        "limits": {"daily": 1.00},
+        "current_spend": {"daily": 0.50}
+      },
+      "expected_output": {
+        "decision": "allowed"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "daily_limit_blocked",
+      "description": "Spend check blocked when daily limit reached",
+      "input": {
+        "limits": {"daily": 1.00},
+        "current_spend": {"daily": 1.00}
+      },
+      "expected_output": {
+        "decision": "blocked",
+        "reason_contains": "Daily limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "daily_limit_exceeded",
+      "description": "Spend check blocked when daily limit exceeded",
+      "input": {
+        "limits": {"daily": 0.50},
+        "current_spend": {"daily": 0.55}
+      },
+      "expected_output": {
+        "decision": "blocked",
+        "reason_contains": "Daily limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "weekly_limit_blocked",
+      "description": "Spend check blocked when weekly limit reached",
+      "input": {
+        "limits": {"weekly": 5.00},
+        "current_spend": {"weekly": 5.00}
+      },
+      "expected_output": {
+        "decision": "blocked",
+        "reason_contains": "Weekly limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "monthly_limit_blocked",
+      "description": "Spend check blocked when monthly limit reached",
+      "input": {
+        "limits": {"monthly": 20.00},
+        "current_spend": {"monthly": 20.01}
+      },
+      "expected_output": {
+        "decision": "blocked",
+        "reason_contains": "Monthly limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "no_limits_always_allowed",
+      "description": "When no limits are configured, all requests are allowed",
+      "input": {
+        "limits": {},
+        "current_spend": {"daily": 100.0, "weekly": 500.0, "monthly": 2000.0}
+      },
+      "expected_output": {
+        "decision": "allowed"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "daily_passes_but_weekly_blocks",
+      "description": "Under daily limit but over weekly limit — blocked",
+      "input": {
+        "limits": {"daily": 5.00, "weekly": 10.00},
+        "current_spend": {"daily": 2.00, "weekly": 10.00}
+      },
+      "expected_output": {
+        "decision": "blocked",
+        "reason_contains": "Weekly limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "known_model_detection",
+      "description": "Known models are identified, unknown models return false",
+      "input": {
+        "check_models": ["gpt-4o", "claude-sonnet-4-20250514", "totally-made-up-model"]
+      },
+      "expected_output": {
+        "gpt-4o": true,
+        "claude-sonnet-4-20250514": true,
+        "totally-made-up-model": false
+      },
+      "platform": "both"
+    }
+  ]
+}

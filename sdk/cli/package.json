@@ -1,0 +1,34 @@
+{
+  "name": "@munin/cli",
+  "version": "0.1.0",
+  "description": "CLI for building and packaging Munin tools",
+  "license": "MIT",
+  "author": {
+    "name": "Munin",
+    "url": "https://munin.dev"
+  },
+  "type": "module",
+  "bin": {
+    "munin-tools": "dist/index.js"
+  },
+  "files": ["dist", "LICENSE"],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "dev": "bun run src/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "commander": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["munin", "ai", "agent", "tools", "cli"]
+}

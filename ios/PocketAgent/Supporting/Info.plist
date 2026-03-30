@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Munin</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Munin uses calendar access so the AI can read and create events when you ask it to help manage your schedule. Your calendar data is processed on-device and only shared with your chosen AI provider when you explicitly ask a calendar-related question.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Munin uses calendar write access so the AI can create events on your behalf when you ask it to schedule something. Event details are sent to your configured AI provider to process the request.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Munin uses the camera so the AI can see and analyze photos you take — for example, reading receipts, identifying objects, or extracting text from images. Photos are only sent to your chosen AI provider when you explicitly include them in a message.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Munin uses contacts access so the AI can look up people by name or relationship when you ask — for example, "what is my doctor's phone number?" Your contacts are only shared with your chosen AI provider when you ask a contacts-related question.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Munin uses your location so the AI can answer location-aware questions — for example, "what is the weather near me?" or "find a restaurant nearby." Your location is only shared with your chosen AI provider when you ask a location-related question.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Munin accesses your photo library so you can select existing photos to share with the AI — for example, asking it to describe or analyze an image. Photos are only sent to your chosen AI provider when you explicitly include them in a message.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Munin uses the microphone so you can dictate messages to the AI hands-free using your voice. Audio is converted to text on-device using Apple's speech recognition. The resulting text transcript is sent to your configured AI provider to generate a response.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Munin uses reminders access so the AI can create, read, and manage your reminders when you ask it to — for example, "remind me to call the doctor tomorrow." Your reminder data is only shared with your chosen AI provider when you ask a reminders-related question.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Munin uses speech recognition to convert your voice into text so you can dictate messages to the AI. Speech processing uses Apple's on-device recognition where available. The resulting text transcript is sent to your configured AI provider to generate a response. Your raw audio is not stored or transmitted by Munin.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string></string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

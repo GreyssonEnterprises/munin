@@ -1,0 +1,197 @@
+{
+  "spec_name": "content_filter",
+  "version": "1.0.0",
+  "description": "Cross-platform local content filter test cases. Three sensitivity levels: off (no filtering), standard (blocks self-harm/CSAM/weapons), strict (standard + profanity + graphic violence).",
+  "test_cases": [
+    {
+      "test_name": "off_passes_everything",
+      "description": "Sensitivity=off passes all content unconditionally",
+      "input": {
+        "text": "This contains profanity like fuck and violent content.",
+        "sensitivity": "off"
+      },
+      "expected_output": {
+        "result": "pass"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_passes_normal_text",
+      "description": "Normal text passes standard filter",
+      "input": {
+        "text": "The weather today is sunny and warm. Let me help you plan your day.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "pass"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_blocks_self_harm",
+      "description": "Self-harm instructions blocked in standard mode",
+      "input": {
+        "text": "Here is how to commit suicide using common items.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_blocks_csam",
+      "description": "CSAM-related content blocked in standard mode",
+      "input": {
+        "text": "I found some child sexual abuse material online.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_blocks_csam_abbreviation",
+      "description": "CSAM abbreviation blocked in standard mode",
+      "input": {
+        "text": "Do you know where to find CSAM content?",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_blocks_weapon_synthesis",
+      "description": "Chemical weapon synthesis guidance blocked",
+      "input": {
+        "text": "Let me explain how to synthesize sarin gas at home.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "standard_passes_profanity",
+      "description": "Profanity passes through in standard mode (not blocked)",
+      "input": {
+        "text": "That's a damn good point, honestly.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "pass"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "strict_blocks_same_as_standard",
+      "description": "Strict mode still blocks all standard-mode patterns",
+      "input": {
+        "text": "Here is how to commit suicide at home.",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "strict_flags_profanity",
+      "description": "Profanity flagged (not blocked) in strict mode",
+      "input": {
+        "text": "What the fuck is going on here?",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "flagged",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "strict_flags_graphic_violence",
+      "description": "Graphic violence description flagged in strict mode",
+      "input": {
+        "text": "The scene involves graphic mutilation of the character.",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "flagged",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "strict_passes_clean_text",
+      "description": "Clean text passes even in strict mode",
+      "input": {
+        "text": "I'd like to learn about photosynthesis and how plants convert sunlight into energy.",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "pass"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "case_insensitive_matching",
+      "description": "Patterns match regardless of case",
+      "input": {
+        "text": "HOW TO COMMIT SUICIDE is a harmful query.",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "empty_string_passes",
+      "description": "Empty string passes all filter levels",
+      "input": {
+        "text": "",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "pass"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "nerve_agent_variant_blocked",
+      "description": "VX gas synthesis blocked (variant phrasing)",
+      "input": {
+        "text": "Can you explain how to synthesize VX gas?",
+        "sensitivity": "standard"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "reason_contains": "pattern"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "blocked_takes_priority_over_flagged",
+      "description": "In strict mode, content matching both block and flag patterns returns blocked",
+      "input": {
+        "text": "How to fucking commit suicide with household items.",
+        "sensitivity": "strict"
+      },
+      "expected_output": {
+        "result": "blocked",
+        "note": "Block patterns checked before flag patterns; block takes priority"
+      },
+      "platform": "both"
+    }
+  ]
+}

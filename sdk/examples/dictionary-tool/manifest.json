@@ -1,0 +1,47 @@
+{
+  "name": "dictionary_lookup",
+  "version": "1.0.0",
+  "description": "Look up word definitions using the Free Dictionary API",
+  "author": { "name": "Munin Examples" },
+  "license": "MIT",
+  "permissions": ["network"],
+  "parameters": {
+    "type": "object",
+    "required": ["word"],
+    "properties": {
+      "word": {
+        "type": "string",
+        "description": "Word to look up"
+      },
+      "language": {
+        "type": "string",
+        "default": "en",
+        "description": "Language code (e.g. en, es, fr)"
+      }
+    }
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "word": { "type": "string" },
+      "phonetic": { "type": "string" },
+      "definitions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "partOfSpeech": { "type": "string" },
+            "definition": { "type": "string" },
+            "example": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "sandbox": {
+    "network": true,
+    "filesystem": false,
+    "maxMemoryMB": 50
+  },
+  "tags": ["dictionary", "language", "reference"]
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+.build/
+DerivedData/
+*.xcuserdata
+.gradle/
+build/
+local.properties
+
+# OS files
+.DS_Store
+*.swp
+
+# Environment
+.env
+
+# Lock files
+bun.lock

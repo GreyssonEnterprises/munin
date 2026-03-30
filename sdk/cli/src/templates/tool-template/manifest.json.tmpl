@@ -1,0 +1,27 @@
+{
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "{{description}}",
+  "author": { "name": "Your Name" },
+  "license": "MIT",
+  "permissions": [],
+  "parameters": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": { "type": "string", "description": "Input value" }
+    }
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "result": { "type": "string" }
+    }
+  },
+  "sandbox": {
+    "network": false,
+    "filesystem": false,
+    "maxMemoryMB": 50
+  },
+  "tags": []
+}

@@ -1,0 +1,186 @@
+{
+  "spec_name": "memory_decay",
+  "version": "1.0.0",
+  "description": "Cross-platform memory decay formula test cases. Formula: importance * e^(-lambda * daysSinceAccess) * log2(accessCount + 1) * typeWeight. Default lambda=0.03 (~23-day half-life). Vault memories bypass decay and return raw importance.",
+  "config": {
+    "default_lambda": 0.03,
+    "type_weights": {
+      "personal": 1.0,
+      "preference": 1.2,
+      "relationship": 1.1,
+      "event": 1.0,
+      "procedure": 1.0,
+      "commitment": 1.1,
+      "technical": 1.0,
+      "general": 1.0
+    }
+  },
+  "test_cases": [
+    {
+      "test_name": "fresh_memory_no_decay",
+      "description": "Memory accessed just now has decay factor ~1.0",
+      "input": {
+        "importance": 0.8,
+        "days_since_access": 0,
+        "access_count": 1,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 0.8,
+      "tolerance": 0.01,
+      "formula_breakdown": "0.8 * e^(-0.03*0) * log2(1+1) * 1.0 = 0.8 * 1.0 * 1.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "one_day_old_memory",
+      "description": "Memory accessed 1 day ago, single access",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 1,
+        "access_count": 1,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 0.9704,
+      "tolerance": 0.001,
+      "formula_breakdown": "1.0 * e^(-0.03*1) * log2(2) * 1.0 = 1.0 * 0.9704 * 1.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "half_life_check",
+      "description": "At ~23 days, decay factor should be approximately 0.5",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 23.1,
+        "access_count": 1,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 0.5,
+      "tolerance": 0.02,
+      "formula_breakdown": "1.0 * e^(-0.03*23.1) * log2(2) * 1.0 ≈ 1.0 * 0.5 * 1.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "high_access_count_boost",
+      "description": "Frequently accessed memory gets log2 boost",
+      "input": {
+        "importance": 0.5,
+        "days_since_access": 0,
+        "access_count": 7,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 1.5,
+      "tolerance": 0.01,
+      "formula_breakdown": "0.5 * e^0 * log2(8) * 1.0 = 0.5 * 1.0 * 3.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "preference_type_weight",
+      "description": "Preference memories get 1.2x type weight",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 0,
+        "access_count": 1,
+        "type": "preference",
+        "is_vault": false
+      },
+      "expected_output_approx": 1.2,
+      "tolerance": 0.01,
+      "formula_breakdown": "1.0 * 1.0 * log2(2) * 1.2 = 1.0 * 1.0 * 1.0 * 1.2",
+      "platform": "both"
+    },
+    {
+      "test_name": "relationship_type_weight",
+      "description": "Relationship memories get 1.1x type weight",
+      "input": {
+        "importance": 0.6,
+        "days_since_access": 0,
+        "access_count": 3,
+        "type": "relationship",
+        "is_vault": false
+      },
+      "expected_output_approx": 1.32,
+      "tolerance": 0.01,
+      "formula_breakdown": "0.6 * 1.0 * log2(4) * 1.1 = 0.6 * 1.0 * 2.0 * 1.1",
+      "platform": "both"
+    },
+    {
+      "test_name": "vault_memory_bypasses_decay",
+      "description": "Vault memories always return raw importance regardless of age or access count",
+      "input": {
+        "importance": 0.9,
+        "days_since_access": 365,
+        "access_count": 0,
+        "type": "general",
+        "is_vault": true
+      },
+      "expected_output_approx": 0.9,
+      "tolerance": 0.001,
+      "formula_breakdown": "Vault bypass: returns importance directly = 0.9",
+      "platform": "both"
+    },
+    {
+      "test_name": "old_memory_heavy_decay",
+      "description": "90-day old memory with single access is heavily decayed",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 90,
+        "access_count": 1,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 0.0672,
+      "tolerance": 0.005,
+      "formula_breakdown": "1.0 * e^(-0.03*90) * log2(2) * 1.0 = 1.0 * 0.0672 * 1.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "zero_access_count",
+      "description": "Memory never accessed beyond creation: log2(0+1) = 0, so relevance is 0",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 0,
+        "access_count": 0,
+        "type": "general",
+        "is_vault": false
+      },
+      "expected_output_approx": 0.0,
+      "tolerance": 0.001,
+      "formula_breakdown": "1.0 * 1.0 * log2(1) * 1.0 = 1.0 * 1.0 * 0.0 * 1.0 = 0.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "custom_lambda_faster_decay",
+      "description": "Custom lambda=0.1 produces faster decay",
+      "input": {
+        "importance": 1.0,
+        "days_since_access": 7,
+        "access_count": 1,
+        "type": "general",
+        "is_vault": false,
+        "lambda_override": 0.1
+      },
+      "expected_output_approx": 0.4966,
+      "tolerance": 0.005,
+      "formula_breakdown": "1.0 * e^(-0.1*7) * log2(2) * 1.0 = 1.0 * 0.4966 * 1.0 * 1.0",
+      "platform": "both"
+    },
+    {
+      "test_name": "combined_factors",
+      "description": "All factors combined: aged, multi-access, weighted type",
+      "input": {
+        "importance": 0.7,
+        "days_since_access": 14,
+        "access_count": 15,
+        "type": "commitment",
+        "is_vault": false
+      },
+      "expected_output_approx": 2.0088,
+      "tolerance": 0.05,
+      "formula_breakdown": "0.7 * e^(-0.03*14) * log2(16) * 1.1 = 0.7 * 0.6570 * 4.0 * 1.1 ≈ 2.0088",
+      "platform": "both"
+    }
+  ]
+}

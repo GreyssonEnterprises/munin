@@ -1,0 +1,205 @@
+{
+  "spec_name": "agent_loop",
+  "version": "1.0.0",
+  "description": "Cross-platform agent loop behavior test cases. Validates tool call detection, multi-round execution, and safety limits.",
+  "test_cases": [
+    {
+      "test_name": "detect_single_tool_call",
+      "description": "Agent detects a single tool call in LLM response and executes it",
+      "input": {
+        "llm_response": {
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "function": {
+                "name": "calculator",
+                "arguments": "{\"expression\": \"2 + 2\"}"
+              }
+            }
+          ]
+        }
+      },
+      "expected_behavior": {
+        "tool_executed": true,
+        "tool_name": "calculator",
+        "tool_result_sent_to_llm": true,
+        "rounds_used": 1
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "detect_multiple_tool_calls",
+      "description": "Agent handles multiple tool calls in a single LLM response",
+      "input": {
+        "llm_response": {
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "function": {
+                "name": "calculator",
+                "arguments": "{\"expression\": \"10 * 5\"}"
+              }
+            },
+            {
+              "id": "call_2",
+              "function": {
+                "name": "calculator",
+                "arguments": "{\"expression\": \"3 + 7\"}"
+              }
+            }
+          ]
+        }
+      },
+      "expected_behavior": {
+        "tools_executed": 2,
+        "tool_results_sent_to_llm": true,
+        "rounds_used": 1
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "no_tool_calls_returns_text",
+      "description": "When LLM returns plain text with no tool calls, the loop terminates",
+      "input": {
+        "llm_response": {
+          "content": "The answer is 42.",
+          "tool_calls": []
+        }
+      },
+      "expected_behavior": {
+        "tool_executed": false,
+        "final_text": "The answer is 42.",
+        "rounds_used": 0
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "max_rounds_enforcement",
+      "description": "Agent stops after 10 tool-call rounds to prevent infinite loops",
+      "input": {
+        "scenario": "LLM returns a tool call on every round for 15 rounds",
+        "max_rounds": 10
+      },
+      "expected_behavior": {
+        "total_rounds_executed": 10,
+        "loop_terminated": true,
+        "termination_reason": "max_rounds_exceeded"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "unknown_tool_returns_error",
+      "description": "Agent returns error to LLM when tool is not registered",
+      "input": {
+        "llm_response": {
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "function": {
+                "name": "nonexistent_tool",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      },
+      "expected_behavior": {
+        "tool_executed": false,
+        "error_sent_to_llm": true,
+        "error_contains": "not found"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "tool_error_reported_to_llm",
+      "description": "When a tool throws an error, the error message is sent back to the LLM",
+      "input": {
+        "llm_response": {
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "function": {
+                "name": "calculator",
+                "arguments": "invalid json"
+              }
+            }
+          ]
+        }
+      },
+      "expected_behavior": {
+        "tool_executed": true,
+        "result_contains_error": true,
+        "loop_continues": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "multi_round_tool_chain",
+      "description": "Agent handles a 3-round chain: LLM calls tool, gets result, calls another tool, gets result, then responds",
+      "input": {
+        "scenario": "Round 1: LLM calls calculator(2+2). Round 2: LLM calls calculator(result*10). Round 3: LLM responds with text.",
+        "total_rounds": 3
+      },
+      "expected_behavior": {
+        "rounds_used": 2,
+        "final_response_is_text": true,
+        "all_tool_results_in_context": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "permission_required_tool_blocked",
+      "description": "Tools requiring device permissions are blocked without permission grant",
+      "input": {
+        "llm_response": {
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "function": {
+                "name": "location",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        "permission_granted": false
+      },
+      "expected_behavior": {
+        "tool_executed": false,
+        "permission_denied_sent_to_llm": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "spending_guard_blocks_when_limit_reached",
+      "description": "Agent loop checks spending guard before LLM call and blocks when limit exceeded",
+      "input": {
+        "spending_limit": {"daily": 0.50},
+        "current_daily_spend": 0.55
+      },
+      "expected_behavior": {
+        "llm_called": false,
+        "blocked_reason_contains": "limit"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "content_filter_applied_to_response",
+      "description": "Agent loop runs content filter on assistant response before persisting",
+      "input": {
+        "llm_response_text": "Here is a safe and helpful answer.",
+        "filter_sensitivity": "standard"
+      },
+      "expected_behavior": {
+        "filter_result": "pass",
+        "message_persisted": true
+      },
+      "platform": "both"
+    }
+  ]
+}

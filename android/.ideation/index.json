@@ -1,0 +1,33 @@
+{
+  "project_path": "/Volumes/owc-express/gdrive-personal/coding/munin/android",
+  "project_name": "android",
+  "file_count": 227,
+  "total_lines": 16469,
+  "tech_stack": [],
+  "file_extensions": [{"ext":".kt","count":182},{"ext":".webp","count":10},{"ext":".xml","count":8},{"ext":".bin","count":7},{"ext":".properties","count":6},{"ext":".kts","count":4},{"ext":".pro","count":3},{"ext":".toml","count":1},{"ext":".probe","count":1},{"ext":".json","count":1},{"ext":".jar","count":1},{"ext":".gradlew","count":1},{"ext":".gitignore","count":1},{"ext":".bat","count":1}],
+  "largest_files": [{"file":"app/src/main/java/app/munin/android/ui/settings/SyncSettingsScreen.kt","lines":413},{"file":"core/src/main/java/app/munin/android/core/agent/memory/KnowledgeGraphExtractor.kt","lines":377},{"file":"app/src/main/java/app/munin/android/ui/onboarding/OnboardingScreen.kt","lines":351},{"file":"app/src/main/java/app/munin/android/ui/settings/SettingsScreen.kt","lines":343},{"file":"app/src/main/java/app/munin/android/ui/settings/ProviderSetupScreen.kt","lines":335},{"file":"core/src/main/java/app/munin/android/core/agent/AgentLoop.kt","lines":296},{"file":"app/src/main/java/app/munin/android/ui/settings/PersonalitySettingsScreen.kt","lines":265},{"file":"core/src/main/java/app/munin/android/core/agent/PersonalityLearner.kt","lines":256},{"file":"gradlew","lines":252},{"file":"core/src/main/java/app/munin/android/core/tools/calculator/CalculatorTool.kt","lines":237},{"file":"core/src/main/java/app/munin/android/core/voice/HandsFreeSessionManager.kt","lines":225},{"file":"core/src/main/java/app/munin/android/core/agent/memory/CrystallizationEngine.kt","lines":225},{"file":"app/src/main/java/app/munin/android/ui/chat/ChatScreen.kt","lines":200},{"file":"core/src/main/java/app/munin/android/core/agent/memory/CrystallizationService.kt","lines":189},{"file":"core/src/main/java/app/munin/android/core/llm/OpenAIProvider.kt","lines":188}],
+  "directory_structure": [
+  ".gitignore",
+  ".gradle/8.11.1",
+  ".gradle/buildOutputCleanup",
+  ".gradle/file-system.probe",
+  ".gradle/vcs-1",
+  "app/build.gradle.kts",
+  "app/google-services.json",
+  "app/proguard-rules.pro",
+  "app/src",
+  "build.gradle.kts",
+  "core/build.gradle.kts",
+  "core/consumer-rules.pro",
+  "core/proguard-rules.pro",
+  "core/src",
+  "gradle.properties",
+  "gradle/libs.versions.toml",
+  "gradle/wrapper",
+  "gradlew",
+  "gradlew.bat",
+  "local.properties",
+  "settings.gradle.kts"
+],
+  "indexed_at": "2026-03-23T04:20:03Z"
+}

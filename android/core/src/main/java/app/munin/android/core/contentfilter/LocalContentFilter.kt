@@ -1,0 +1,37 @@
+/*
+ * Copyright 2026 Munin Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package app.munin.android.core.contentfilter
+
+/// Local pattern-based content filter. Mirrors iOS LocalContentFilter.
+class LocalContentFilter {
+    private val blockedPatterns = listOf(
+        Regex("(?i)\\b(ssn|social security)\\s*:?\\s*\\d{3}-?\\d{2}-?\\d{4}\\b"),
+        Regex("(?i)\\b(credit card|cc)\\s*:?\\s*\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"),
+    )
+
+    /// Filter content against local patterns.
+    fun filter(text: String): FilterResult {
+        for (pattern in blockedPatterns) {
+            if (pattern.containsMatchIn(text)) {
+                val redacted = pattern.replace(text, "[REDACTED]")
+                return FilterResult.Modified(text, redacted)
+            }
+        }
+        return FilterResult.Allowed(text)
+    }
+}

@@ -1,0 +1,174 @@
+{
+  "spec_name": "calculator",
+  "version": "1.0.0",
+  "description": "Cross-platform calculator tool test cases. Both iOS and Android must produce identical results for all 'both' platform cases.",
+  "test_cases": [
+    {
+      "test_name": "basic_addition",
+      "description": "Simple integer addition",
+      "input": {"expression": "2 + 3"},
+      "expected_output": "5",
+      "platform": "both"
+    },
+    {
+      "test_name": "basic_subtraction",
+      "description": "Simple integer subtraction",
+      "input": {"expression": "10 - 4"},
+      "expected_output": "6",
+      "platform": "both"
+    },
+    {
+      "test_name": "basic_multiplication",
+      "description": "Simple integer multiplication",
+      "input": {"expression": "7 * 8"},
+      "expected_output": "56",
+      "platform": "both"
+    },
+    {
+      "test_name": "basic_division",
+      "description": "Simple division with integer result",
+      "input": {"expression": "20 / 4"},
+      "expected_output": "5",
+      "platform": "both"
+    },
+    {
+      "test_name": "decimal_division",
+      "description": "Division producing a decimal result",
+      "input": {"expression": "7 / 2"},
+      "expected_output": "3.5",
+      "platform": "both"
+    },
+    {
+      "test_name": "operator_precedence",
+      "description": "Multiplication before addition",
+      "input": {"expression": "2 + 3 * 4"},
+      "expected_output": "14",
+      "platform": "both"
+    },
+    {
+      "test_name": "parentheses_override_precedence",
+      "description": "Parentheses force addition first",
+      "input": {"expression": "(2 + 3) * 4"},
+      "expected_output": "20",
+      "platform": "both"
+    },
+    {
+      "test_name": "nested_parentheses",
+      "description": "Deeply nested parentheses",
+      "input": {"expression": "((2 + 3) * (4 - 1))"},
+      "expected_output": "15",
+      "platform": "both"
+    },
+    {
+      "test_name": "power_operator",
+      "description": "Exponentiation with ^ operator",
+      "input": {"expression": "2 ^ 10"},
+      "expected_output": "1024",
+      "platform": "both"
+    },
+    {
+      "test_name": "modulo_operator",
+      "description": "Remainder operation",
+      "input": {"expression": "17 % 5"},
+      "expected_output": "2",
+      "platform": "both"
+    },
+    {
+      "test_name": "unary_negative",
+      "description": "Negative number at start of expression",
+      "input": {"expression": "-5 + 3"},
+      "expected_output": "-2",
+      "platform": "both"
+    },
+    {
+      "test_name": "division_by_zero",
+      "description": "Division by zero returns error",
+      "input": {"expression": "10 / 0"},
+      "expected_output_contains": "Error",
+      "expected_output_contains_any": ["Division by zero", "division by zero", "overflow"],
+      "platform": "both"
+    },
+    {
+      "test_name": "modulo_by_zero",
+      "description": "Modulo by zero returns error",
+      "input": {"expression": "10 % 0"},
+      "expected_output_contains": "Error",
+      "platform": "both"
+    },
+    {
+      "test_name": "empty_expression",
+      "description": "Empty string returns error",
+      "input": {"expression": ""},
+      "expected_output_contains": "Error",
+      "platform": "both"
+    },
+    {
+      "test_name": "invalid_characters",
+      "description": "Letters in expression return error",
+      "input": {"expression": "2 + abc"},
+      "expected_output_contains": "Error",
+      "platform": "both"
+    },
+    {
+      "test_name": "missing_closing_paren",
+      "description": "Unmatched open parenthesis returns error",
+      "input": {"expression": "(2 + 3"},
+      "expected_output_contains": "Error",
+      "platform": "both"
+    },
+    {
+      "test_name": "large_number_multiplication",
+      "description": "Large numbers that stay within safe integer range",
+      "input": {"expression": "100000 * 100000"},
+      "expected_output": "10000000000",
+      "platform": "both"
+    },
+    {
+      "test_name": "decimal_arithmetic",
+      "description": "Floating point arithmetic",
+      "input": {"expression": "0.1 + 0.2"},
+      "expected_output_approx": 0.3,
+      "tolerance": 1e-10,
+      "platform": "both"
+    },
+    {
+      "test_name": "complex_expression",
+      "description": "Multi-operator expression with precedence",
+      "input": {"expression": "3 + 4 * 2 / (1 - 5) ^ 2"},
+      "expected_output_approx": 3.5,
+      "tolerance": 1e-10,
+      "platform": "both"
+    },
+    {
+      "test_name": "missing_argument_json",
+      "description": "Missing expression parameter in JSON",
+      "input": {},
+      "expected_output_contains": "Error",
+      "platform": "both"
+    },
+    {
+      "test_name": "whitespace_handling",
+      "description": "Extra whitespace is ignored",
+      "input": {"expression": "  2  +  3  "},
+      "expected_output": "5",
+      "platform": "both"
+    },
+    {
+      "test_name": "sqrt_function",
+      "description": "Square root via function call (Android-extended feature)",
+      "input": {"expression": "sqrt(16)"},
+      "expected_output": "4",
+      "platform": "android",
+      "note": "iOS CalculatorTool does not support named functions; Android extends with sqrt/sin/cos/etc."
+    },
+    {
+      "test_name": "pi_constant",
+      "description": "Pi constant (Android-extended feature)",
+      "input": {"expression": "pi"},
+      "expected_output_approx": 3.141592653589793,
+      "tolerance": 1e-10,
+      "platform": "android",
+      "note": "Android supports named constants pi and e"
+    }
+  ]
+}

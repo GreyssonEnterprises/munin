@@ -1,0 +1,178 @@
+{
+  "spec_name": "provider",
+  "version": "1.0.0",
+  "description": "Cross-platform LLM provider test cases. Validates SSE parsing, error handling, and tool call format consistency.",
+  "test_cases": [
+    {
+      "test_name": "parse_sse_text_chunk",
+      "description": "Parse a standard SSE text delta chunk",
+      "input": {
+        "raw_sse": "data: {\"choices\":[{\"delta\":{\"content\":\"Hello\"}}]}\n\n"
+      },
+      "expected_output": {
+        "type": "text_delta",
+        "content": "Hello"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "parse_sse_done_signal",
+      "description": "Parse the SSE [DONE] termination signal",
+      "input": {
+        "raw_sse": "data: [DONE]\n\n"
+      },
+      "expected_output": {
+        "type": "done"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "parse_sse_tool_call_chunk",
+      "description": "Parse an SSE chunk containing a tool call",
+      "input": {
+        "raw_sse": "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_abc\",\"function\":{\"name\":\"calculator\",\"arguments\":\"{\\\"expression\\\"\"}}]}}]}\n\n"
+      },
+      "expected_output": {
+        "type": "tool_call_delta",
+        "tool_call_id": "call_abc",
+        "function_name": "calculator"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "handle_empty_data_lines",
+      "description": "Empty data lines and comments in SSE stream are skipped",
+      "input": {
+        "raw_sse": ": comment\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Hi\"}}]}\n\n"
+      },
+      "expected_output": {
+        "type": "text_delta",
+        "content": "Hi"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "handle_api_error_401",
+      "description": "API returns 401 — invalid API key",
+      "input": {
+        "http_status": 401,
+        "response_body": "{\"error\":{\"message\":\"Invalid API key\",\"type\":\"authentication_error\"}}"
+      },
+      "expected_output": {
+        "is_error": true,
+        "error_type": "authentication",
+        "retryable": false
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "handle_api_error_429",
+      "description": "API returns 429 — rate limited",
+      "input": {
+        "http_status": 429,
+        "response_body": "{\"error\":{\"message\":\"Rate limit exceeded\",\"type\":\"rate_limit_error\"}}"
+      },
+      "expected_output": {
+        "is_error": true,
+        "error_type": "rate_limit",
+        "retryable": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "handle_api_error_500",
+      "description": "API returns 500 — server error",
+      "input": {
+        "http_status": 500,
+        "response_body": "{\"error\":{\"message\":\"Internal server error\"}}"
+      },
+      "expected_output": {
+        "is_error": true,
+        "error_type": "server",
+        "retryable": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "handle_network_timeout",
+      "description": "Network request times out",
+      "input": {
+        "scenario": "timeout_after_30s"
+      },
+      "expected_output": {
+        "is_error": true,
+        "error_type": "network",
+        "retryable": true
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "openai_tool_call_format",
+      "description": "OpenAI-format tool call with function name and arguments",
+      "input": {
+        "provider": "openai",
+        "response_tool_call": {
+          "id": "call_123",
+          "type": "function",
+          "function": {
+            "name": "calculator",
+            "arguments": "{\"expression\": \"5 + 3\"}"
+          }
+        }
+      },
+      "expected_output": {
+        "tool_name": "calculator",
+        "arguments_json": "{\"expression\": \"5 + 3\"}",
+        "call_id": "call_123"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "anthropic_tool_call_format",
+      "description": "Anthropic-format tool use block",
+      "input": {
+        "provider": "anthropic",
+        "response_tool_use": {
+          "id": "toolu_456",
+          "type": "tool_use",
+          "name": "calculator",
+          "input": {"expression": "5 + 3"}
+        }
+      },
+      "expected_output": {
+        "tool_name": "calculator",
+        "arguments_json": "{\"expression\":\"5 + 3\"}",
+        "call_id": "toolu_456"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "streaming_accumulates_partial_json",
+      "description": "Tool call arguments arrive across multiple SSE chunks and are accumulated",
+      "input": {
+        "chunks": [
+          {"delta": {"tool_calls": [{"index": 0, "id": "call_x", "function": {"name": "calculator", "arguments": "{\"expr"}}]}},
+          {"delta": {"tool_calls": [{"index": 0, "function": {"arguments": "ession\": \"1+1\"}"}}]}}
+        ]
+      },
+      "expected_output": {
+        "accumulated_arguments": "{\"expression\": \"1+1\"}",
+        "tool_name": "calculator"
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "malformed_sse_data_skipped",
+      "description": "Malformed JSON in SSE data line is skipped without crashing",
+      "input": {
+        "raw_sse": "data: {invalid json}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"OK\"}}]}\n\n"
+      },
+      "expected_output": {
+        "type": "text_delta",
+        "content": "OK",
+        "errors_skipped": 1
+      },
+      "platform": "both"
+    }
+  ]
+}

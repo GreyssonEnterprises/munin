@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://munin.dev/schemas/tool-manifest.schema.json",
+  "title": "Munin Tool Manifest",
+  "description": "Schema for declaring Munin tool capabilities, permissions, and metadata",
+  "type": "object",
+  "required": ["name", "version", "description", "parameters"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,49}$",
+      "description": "Unique tool identifier (lowercase, underscores, 3-50 chars)"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version (e.g. 1.0.0)"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Human-readable description shown to users and LLM"
+    },
+    "author": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "url": { "type": "string", "format": "uri" }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "string",
+      "default": "MIT"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "location",
+          "contacts",
+          "calendar",
+          "reminders",
+          "camera",
+          "photoLibrary",
+          "microphone",
+          "network"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Device capabilities this tool requires"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "JSON Schema defining tool input parameters (sent to LLM for function calling)"
+    },
+    "returns": {
+      "type": "object",
+      "description": "JSON Schema defining tool output shape"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["ios", "android"]
+      },
+      "uniqueItems": true,
+      "default": ["ios", "android"]
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Minimum Munin app version required"
+    },
+    "sandbox": {
+      "type": "object",
+      "properties": {
+        "network": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether tool needs network access"
+        },
+        "filesystem": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether tool needs filesystem access"
+        },
+        "maxMemoryMB": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Maximum memory allocation in megabytes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 30
+      },
+      "maxItems": 10,
+      "uniqueItems": true,
+      "description": "Searchable tags for marketplace discovery"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "additionalProperties": false
+}

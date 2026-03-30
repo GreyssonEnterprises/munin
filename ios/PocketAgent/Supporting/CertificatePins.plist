@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>api.openai.com</key>
+	<dict>
+		<key>primaryHash</key>
+		<string>xiKNSl8SLMeEvynHDp4SxLxmkAJJf+66AglYicZnjgY=</string>
+		<key>backupHash</key>
+		<string>kIdp6NNEd8wsugYyyIYFsi1ylMCED3hZbSR8ZFsa/A4=</string>
+	</dict>
+	<key>api.anthropic.com</key>
+	<dict>
+		<key>primaryHash</key>
+		<string>60QDZy98CjK1XTBTlPbInyzJzi+817KvW+usCk6r+o=</string>
+		<key>backupHash</key>
+		<string>kIdp6NNEd8wsugYyyIYFsi1ylMCED3hZbSR8ZFsa/A4=</string>
+	</dict>
+	<key>generativelanguage.googleapis.com</key>
+	<dict>
+		<key>primaryHash</key>
+		<string>bYvqDVqIMlWYWpupuwhVBE2NreKTNE0wxjmUfIFv3bA=</string>
+		<key>backupHash</key>
+		<string>YPtHaftLw6/0vnc2BnNKGF54xiCA28WFcccjkA4ypCM=</string>
+	</dict>
+</dict>
+</plist>

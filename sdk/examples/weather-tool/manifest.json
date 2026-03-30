@@ -1,0 +1,39 @@
+{
+  "name": "weather_lookup",
+  "version": "1.0.0",
+  "description": "Fetch current weather conditions for a location using Open-Meteo API",
+  "author": { "name": "Munin Examples" },
+  "license": "MIT",
+  "permissions": ["network"],
+  "parameters": {
+    "type": "object",
+    "required": ["location"],
+    "properties": {
+      "location": {
+        "type": "string",
+        "description": "City name or location to look up weather for"
+      },
+      "units": {
+        "type": "string",
+        "enum": ["celsius", "fahrenheit"],
+        "default": "celsius",
+        "description": "Temperature units"
+      }
+    }
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "temperature": { "type": "number" },
+      "conditions": { "type": "string" },
+      "humidity": { "type": "number" },
+      "wind_speed": { "type": "number" }
+    }
+  },
+  "sandbox": {
+    "network": true,
+    "filesystem": false,
+    "maxMemoryMB": 50
+  },
+  "tags": ["weather", "utility", "api"]
+}
