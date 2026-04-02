@@ -4,8 +4,8 @@
 
 **App Name**: Munin
 **Subtitle**: Your AI Assistant, On Device
-**Bundle ID**: com.pocketagent.ios  *(confirm in project settings)*
-**SKU**: POCKETAGENT-IOS-001
+**Bundle ID**: com.munin.ios  *(confirm in project settings)*
+**SKU**: MUNIN-IOS-001
 **Primary Language**: English (US)
 
 ---
@@ -47,7 +47,7 @@ All other content categories (violence, sexual content, gambling, horror, etc.) 
 ```
 Munin brings a real AI assistant to your phone — not a chat wrapper, a genuine agent that can use your phone's tools to get things done.
 
-WHAT MAKES POCKET AGENT DIFFERENT
+WHAT MAKES MUNIN DIFFERENT
 
 Most AI apps are thin clients that relay your messages to a server. Munin runs a full agent loop on your device, giving the AI access to your phone's native capabilities: camera, contacts, calendar, reminders, location, and voice. The AI doesn't just answer questions — it takes action.
 

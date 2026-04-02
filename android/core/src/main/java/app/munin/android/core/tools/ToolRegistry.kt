@@ -17,6 +17,7 @@
 
 package app.munin.android.core.tools
 
+import android.util.Log
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
@@ -37,13 +38,19 @@ class ToolRegistry {
     fun allNames(): Set<String> = tools.keys.toSet()
 
     /// Generate ToolDefinition list for LLM provider calls.
+    /// Skips tools with malformed parameter schemas instead of crashing.
     fun toolDefinitions(): List<ToolDefinition> {
-        return tools.values.map { tool ->
-            ToolDefinition(
-                name = tool.name,
-                description = tool.description,
-                parameters = json.decodeFromString<JsonObject>(tool.parametersSchema),
-            )
+        return tools.values.mapNotNull { tool ->
+            try {
+                ToolDefinition(
+                    name = tool.name,
+                    description = tool.description,
+                    parameters = json.decodeFromString<JsonObject>(tool.parametersSchema),
+                )
+            } catch (e: Exception) {
+                Log.w("ToolRegistry", "Skipping malformed tool: ${tool.name}", e)
+                null
+            }
         }
     }
 

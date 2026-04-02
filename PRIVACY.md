@@ -166,6 +166,19 @@ None.
 
 ---
 
+## Premium / Managed Service Tier
+
+A future optional premium tier may provide managed LLM API access and encrypted cloud memory sync. If you use the premium tier:
+
+- **Managed API proxy**: Your messages are routed through our proxy to the LLM provider. We do not log, store, or inspect message content. The proxy exists solely to authenticate requests using our bulk API credentials on your behalf.
+- **Cloud memory sync**: If enabled, your on-device memories are end-to-end encrypted before leaving your device and stored in encrypted form on our sync servers. We cannot read your memories. Encryption keys are derived from your device and are never transmitted to us.
+- **Account data**: The premium tier requires a minimal account (email address) for subscription management. We do not use this for marketing or share it with third parties.
+- **You can opt out at any time**: Disabling cloud sync deletes your encrypted data from our servers. Cancelling the subscription reverts you to the free BYOK tier with no data loss — your on-device data is unaffected.
+
+The free BYOK tier described above remains fully functional with zero data collection. The premium tier is strictly additive.
+
+---
+
 ## Changes to This Policy
 
 If the privacy policy changes materially (e.g., if a future version adds optional cloud sync), an updated policy will be published with a new "Last updated" date and changes will be noted in the app's release notes.

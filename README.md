@@ -82,17 +82,17 @@ git clone https://github.com/greysson-enterprises/munin.git
 cd munin
 
 # Open in Xcode
-open ios/PocketAgent.xcodeproj
+open ios/Munin.xcodeproj
 ```
 
-Select the `PocketAgent` scheme, choose an iOS 17+ simulator, and hit ⌘R.
+Select the `Munin` scheme, choose an iOS 17+ simulator, and hit ⌘R.
 
 Or build from the command line:
 
 ```bash
 xcodebuild \
-  -scheme PocketAgent \
-  -project ios/PocketAgent.xcodeproj \
+  -scheme Munin \
+  -project ios/Munin.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16e' \
   build
 ```
@@ -119,8 +119,8 @@ See the [Tool SDK documentation](sdk/README.md) for the full guide.
 ```bash
 # Full iOS test suite
 xcodebuild test \
-  -scheme PocketAgent \
-  -project ios/PocketAgent.xcodeproj \
+  -scheme Munin \
+  -project ios/Munin.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16e'
 ```
 
@@ -129,7 +129,7 @@ xcodebuild test \
 ```
 munin/
 ├── ios/                  # iOS app (Swift 6, SwiftUI, GRDB)
-│   ├── PocketAgent/
+│   ├── Munin/
 │   │   ├── App/          # AppState — shared observable state, DI root
 │   │   ├── Core/
 │   │   │   ├── Agent/    # AgentLoop, ContextManager
@@ -143,7 +143,7 @@ munin/
 │   │   │   ├── Sync/     # Cloud sync layer
 │   │   │   └── ...
 │   │   └── UI/           # SwiftUI views (Chat, Settings, Voice, Camera, ...)
-│   └── PocketAgentTests/ # Test suite
+│   └── MuninTests/ # Test suite
 ├── android/              # Android app (Kotlin, Jetpack Compose, Room)
 ├── sdk/                  # Tool Marketplace SDK
 │   ├── typescript/       # @munin/tool-sdk

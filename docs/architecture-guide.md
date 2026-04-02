@@ -129,7 +129,7 @@ The app is structured as layers:
 ### iOS Source Layout
 
 ```
-ios/PocketAgent/
+ios/Munin/
 ├── App/            # AppState — shared observable state + dependency injection root
 ├── Core/
 │   ├── Agent/      # AgentLoop, ContextManager — the orchestration engine
@@ -216,7 +216,7 @@ The agent loop is the heart of Munin. It implements the standard agentic cycle u
 
 ### Implementation
 
-On iOS, the agent loop lives in `ios/PocketAgent/Core/Agent/AgentLoop.swift`. It uses Swift 6 structured concurrency (`async/await`, `AsyncThrowingStream`) for streaming and cancellation.
+On iOS, the agent loop lives in `ios/Munin/Core/Agent/AgentLoop.swift`. It uses Swift 6 structured concurrency (`async/await`, `AsyncThrowingStream`) for streaming and cancellation.
 
 ---
 
@@ -251,7 +251,7 @@ When the total context exceeds the model's token limit, the Context Manager trim
 - Automatic summarization of older conversation turns when the budget is tight
 - Token counting uses provider-specific tokenizers where available
 
-Implementation: `ios/PocketAgent/Core/Agent/ContextManager.swift`
+Implementation: `ios/Munin/Core/Agent/ContextManager.swift`
 
 ---
 
@@ -294,7 +294,7 @@ Every provider implementation conforms to this protocol. The agent loop doesn't 
 
 ### Adding a New Provider
 
-1. Create `ios/PocketAgent/Core/LLM/YourProvider.swift` conforming to `LLMProvider`
+1. Create `ios/Munin/Core/LLM/YourProvider.swift` conforming to `LLMProvider`
 2. Implement `sendMessage(messages:tools:config:)` — stream `StreamChunk` values via an `AsyncThrowingStream`
 3. Add a `case yourProvider` to `ProviderType` in `Core/LLM/ProviderType.swift` and supply `keychainKey` and `defaultBaseURL`
 4. Wire the new case in `AppState.buildAgentLoop()` inside the `switch providerType` block
@@ -355,7 +355,7 @@ Every tool conforms to the `AgentTool` protocol:
 
 ### Adding a Tool
 
-1. Create `ios/PocketAgent/Core/Tools/YourTool.swift` conforming to `AgentTool`
+1. Create `ios/Munin/Core/Tools/YourTool.swift` conforming to `AgentTool`
 2. Register the tool in `AppState.buildAgentLoop()` — call `await registry.register(YourTool())` inside the registration `Task`
 
 Tools that require device permissions should accept a `PermissionManager` in their initializer and call `permissionManager.request(_:)` before accessing device resources. See `LocationTool` for a reference implementation.
@@ -399,7 +399,7 @@ The Memory Framework includes built-in consent management. Users can:
 - Delete all memories with one tap
 - Control what the agent is allowed to remember
 
-Implementation: `ios/PocketAgent/Core/Memory/` and `ios/PocketAgent/Core/Storage/`
+Implementation: `ios/Munin/Core/Memory/` and `ios/Munin/Core/Storage/`
 
 ---
 
@@ -445,7 +445,7 @@ The Voice Pipeline enables hands-free interaction with the agent.
 - **Hands-free** — Wake word activates listening; agent speaks responses aloud
 - **Voice-first** — Accessibility mode where the agent always speaks responses
 
-Implementation: `ios/PocketAgent/Core/Voice/`
+Implementation: `ios/Munin/Core/Voice/`
 
 ---
 

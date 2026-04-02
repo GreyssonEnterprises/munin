@@ -225,8 +225,8 @@ class RoutingConfig {
 
     companion object {
         // Model IDs — OpenRouter format for managed tiers
-        const val GEMINI_FLASH = "google/gemini-3-flash-preview"
-        const val GEMINI_FLASH_BYOK = "gemini-3-flash"
+        const val GEMINI_FLASH = "google/gemini-3.1-flash"
+        const val GEMINI_FLASH_BYOK = "gemini-3.1-flash"
         const val GEMINI_PRO_BYOK = "gemini-3.1-pro"
         const val HAIKU = "anthropic/claude-haiku-4.5"
         const val HAIKU_BYOK = "claude-haiku-4.5"

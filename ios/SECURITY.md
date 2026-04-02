@@ -13,7 +13,7 @@ is sent to Munin servers because **there are no Munin servers**.
 
 ### API Key Storage
 API keys (OpenAI, Anthropic) are stored in the iOS Keychain using
-`kSecClassGenericPassword` under the service identifier `com.pocketagent.keys`.
+`kSecClassGenericPassword` under the service identifier `app.munin.keys`.
 
 - Keys saved with `biometricProtected: true` use
   `SecAccessControlCreateWithFlags(.biometryCurrentSet)`, requiring Face ID or Touch ID
@@ -35,23 +35,28 @@ the database to be accessible.
 ## 2. Network Security
 
 ### Certificate Pinning
-All requests to the LLM provider APIs are sent over a pinned `URLSession`:
+`PinnedSessionDelegate` implements SPKI (SubjectPublicKeyInfo) SHA-256 certificate
+pinning. The infrastructure supports per-host primary and backup pin hashes, logged
+warnings on backup-only matches, and runtime pin rotation via `updatePins(_:for:)`.
 
-| Host                 | Pins         |
-|----------------------|--------------|
-| `api.openai.com`     | primary + backup |
-| `api.anthropic.com`  | primary + backup |
+**Current status:** Certificate pinning is **disabled** in the initial release. The
+`CertificatePins.plist` file is not bundled, so `PinnedSessionDelegate` falls through
+to standard iOS system trust evaluation (ATS). All connections still require TLS 1.2+.
 
-Pinning is implemented in `PinnedSessionDelegate` using the SPKI (SubjectPublicKeyInfo)
-SHA-256 hash approach, which survives certificate renewal as long as the public key is
-retained. Two hashes per host allow zero-downtime key rotation: when the primary pin
-fails but the backup matches, a warning is logged so the primary can be updated.
+Pinning will be enabled in a future release once real SPKI hashes are generated and
+a pin rotation strategy is in place. To enable pinning, create a `CertificatePins.plist`
+with per-host entries:
 
-Requests to custom base URLs (user-configured proxy endpoints) bypass pinning and fall
-through to default system trust evaluation.
+```bash
+echo | openssl s_client -connect api.openai.com:443 2>/dev/null \
+  | openssl x509 -pubkey -noout \
+  | openssl pkey -pubin -outform DER \
+  | openssl dgst -sha256 -binary \
+  | base64
+```
 
-> **Action required before release**: Replace the placeholder SPKI hashes in
-> `PinnedSessionDelegate.defaultPins` with real SHA-256 hashes obtained from each host.
+Requests to custom base URLs (user-configured proxy endpoints) always bypass pinning
+and use default system trust evaluation.
 
 ### TLS
 `URLSession` enforces TLS 1.2+ by default on iOS. No TLS downgrade is permitted.
@@ -113,18 +118,18 @@ back off gracefully.
 - **No telemetry or crash reporting**: No background network calls.
 - **No advertising identifiers**: IDFA / IDFV are never accessed.
 - **No cross-device sync via Munin**: CloudKit sync is not implemented (future work).
-- **No automatic updates of pins**: `updatePins(_:for:)` exists for future remote
-  pin rotation but is not currently called.
+- **No certificate pinning** (deferred to post-1.0 — infrastructure exists, see §2 above).
 - **No SQLite encryption** (deferred to post-1.0 — see §1 above).
 
 ---
 
 ## 6. Responsible Disclosure
 
-If you discover a security vulnerability in Munin, please open a GitHub issue
-tagged **security** or contact the maintainers directly. Do not publicly disclose
-vulnerabilities until a fix has been coordinated.
+If you discover a security vulnerability in Munin, please report it through
+[GitHub's private vulnerability reporting](https://github.com/greysson-enterprises/munin/security/advisories/new).
+Do not open a public issue for security vulnerabilities. We will acknowledge
+receipt within 48 hours and coordinate a fix before public disclosure.
 
 ---
 
-*Last updated: 2026-03-21 — Phase 5 security hardening*
+*Last updated: 2026-04-02 — Pre-release security review*

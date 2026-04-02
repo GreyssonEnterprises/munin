@@ -34,9 +34,13 @@ data class ModelPricing(
             ModelPricing("gpt-4o", 2.50, 10.00),
             ModelPricing("gpt-4o-mini", 0.15, 0.60),
             ModelPricing("gpt-4-turbo", 10.00, 30.00),
-            ModelPricing("claude-sonnet-4-5-20250514", 3.00, 15.00),
-            ModelPricing("claude-haiku-4-5-20251001", 0.80, 4.00),
-            ModelPricing("claude-opus-4-5-20250514", 15.00, 75.00),
+            ModelPricing("claude-sonnet-4-20250514", 3.00, 15.00),
+            ModelPricing("claude-haiku-3-5-20241022", 0.80, 4.00),
+            ModelPricing("claude-opus-4-20250514", 15.00, 75.00),
+            ModelPricing("gemini-3.1-pro", 1.25, 5.00),
+            ModelPricing("gemini-3.1-flash", 0.15, 0.60),
+            ModelPricing("gemini-2.5-pro", 1.25, 5.00),
+            ModelPricing("gemini-2.5-flash", 0.15, 0.60),
         )
 
         fun forModel(modelId: String): ModelPricing {

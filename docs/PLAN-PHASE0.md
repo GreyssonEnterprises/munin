@@ -12,9 +12,9 @@ Build the minimum viable agent: a native iOS app that can have a conversation wi
   - No other external deps initially (use Foundation/URLSession for networking)
 - Set up project structure:
   ```
-  PocketAgent/
+  Munin/
   ├── App/
-  │   └── PocketAgentApp.swift
+  │   └── MuninApp.swift
   ├── Core/
   │   ├── Agent/
   │   │   ├── AgentLoop.swift          # Main agent orchestration

@@ -2,7 +2,7 @@
 
 > **Version**: 0.1.0 (Draft)
 > **Created**: 2026-03-18
-> **Author**: Grimm Greysson / Bob (AI)
+> **Author**: Munin Contributors
 
 ---
 
@@ -461,9 +461,8 @@ For non-technical users, trust is paramount:
 
 ### Licensing
 
-- **AGPLv3** for the core runtime — Ensures it stays open, requires derivative works to be open
-- **CLA (Contributor License Agreement)** — Allows dual licensing for enterprise/white-label
-- **Tool SDK**: MIT — Low friction for tool creators
+- **Apache 2.0** for the core runtime — Permissive license that encourages adoption and contribution
+- **Tool SDK**: Apache 2.0 — Same license for tool creators, no friction
 - **Premium features**: Proprietary server-side components (sync service, managed API proxy)
 
 ---

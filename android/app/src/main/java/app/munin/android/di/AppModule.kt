@@ -20,14 +20,11 @@ package app.munin.android.di
 import android.content.Context
 import app.munin.android.core.agent.CheckInScheduler
 import app.munin.android.core.agent.ConversationSummarizer
-import app.munin.android.core.agent.PersonalityLearner
-import app.munin.android.core.agent.PersonalityPromptBuilder
 import app.munin.android.core.agent.ScheduleManager
 import app.munin.android.core.agent.SummaryCacheManager
 import app.munin.android.core.agent.memory.EmbeddingCoordinator
 import app.munin.android.core.agent.memory.EmbeddingService
 import app.munin.android.core.agent.memory.HashEmbeddingService
-import app.munin.android.core.agent.memory.KnowledgeGraphExtractor
 import app.munin.android.core.agent.memory.SemanticSearchEngine
 import app.munin.android.core.contentfilter.ContentFilterService
 import app.munin.android.core.network.NetworkMonitor
@@ -103,25 +100,10 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun providePersonalityLearner(
-        memoryDao: MemoryDao,
-        profileDao: PersonalityProfileDao,
-        spendingGuard: SpendingGuard,
-    ): PersonalityLearner = PersonalityLearner(memoryDao, profileDao, spendingGuard)
-
-    @Provides
-    @Singleton
     fun provideCheckInScheduler(
         profileDao: PersonalityProfileDao,
         memoryDao: MemoryDao,
     ): CheckInScheduler = CheckInScheduler(profileDao, memoryDao)
-
-    @Provides
-    @Singleton
-    fun providePersonalityPromptBuilder(
-        profileDao: PersonalityProfileDao,
-        memoryDao: MemoryDao,
-    ): PersonalityPromptBuilder = PersonalityPromptBuilder(profileDao, memoryDao)
 
     @Provides
     @Singleton
@@ -153,12 +135,6 @@ object AppModule {
         memoryDao: MemoryDao,
         embeddingService: EmbeddingService,
     ): EmbeddingCoordinator = EmbeddingCoordinator(memoryDao, embeddingService)
-
-    @Provides
-    @Singleton
-    fun provideKnowledgeGraphExtractor(
-        knowledgeDao: KnowledgeDao,
-    ): KnowledgeGraphExtractor = KnowledgeGraphExtractor(knowledgeDao)
 
     @Provides
     @Singleton

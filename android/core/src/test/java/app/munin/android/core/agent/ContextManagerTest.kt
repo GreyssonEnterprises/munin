@@ -72,8 +72,36 @@ class ContextManagerTest {
             LLMMessage(role = MessageRole.USER, content = "Hi"),
         )
         val result = manager.trimToFit(messages, systemPrompt)
-        // With huge system prompt, should still return at least last 2
+        // With huge system prompt, should still return at least the last message
         assertTrue(result.isNotEmpty())
+    }
+
+    @Test
+    fun `trimToFit preserves recency over size`() {
+        // Budget is 80 tokens (100 - 20 reserved). Each 'x'.repeat(100) ~ 25 tokens + 4 = 29
+        // The old bug: a large recent msg would be skipped, and a smaller old one kept.
+        val messages = listOf(
+            LLMMessage(role = MessageRole.USER, content = "old small"),           // ~6 tokens
+            LLMMessage(role = MessageRole.ASSISTANT, content = "x".repeat(200)),  // ~50 tokens
+            LLMMessage(role = MessageRole.USER, content = "x".repeat(200)),       // ~50 tokens (most recent)
+        )
+        val result = manager.trimToFit(messages)
+        // Most recent message must be present; old message must NOT be cherry-picked
+        assertEquals("x".repeat(200), result.last().content)
+        // Should not contain the old small message if the recent one consumed the budget
+        if (result.size > 1) {
+            // If both fit, the second-to-last should be the assistant message, not the old user one
+            assertEquals(MessageRole.ASSISTANT, result[result.size - 2].role)
+        }
+    }
+
+    @Test
+    fun `trimToFit returns at least one message when all are over budget`() {
+        val messages = listOf(
+            LLMMessage(role = MessageRole.USER, content = "x".repeat(2000)),
+        )
+        val result = manager.trimToFit(messages)
+        assertEquals(1, result.size)
     }
 
     @Test

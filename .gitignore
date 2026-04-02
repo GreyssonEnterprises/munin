@@ -16,5 +16,9 @@ local.properties
 # Environment
 .env
 
+# Internal work artifacts
+agent-responses/
+android/.ideation/
+
 # Lock files
 bun.lock

@@ -2,7 +2,7 @@
 
 **Status:** Approved  
 **Created:** 2026-03-21  
-**Author:** Bob (with Grimm + Zakk input)
+**Author:** Munin Contributors
 
 ## Overview
 

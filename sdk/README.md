@@ -63,4 +63,4 @@ The Munin app runs your tool in a sandbox. It receives validated arguments from 
 
 ## License
 
-MIT
+The Tool SDK is licensed under MIT to minimize friction for third-party tool authors. The Munin core runtime is Apache 2.0 — see the [root LICENSE](../LICENSE) for details. Tools you build with this SDK are licensed independently by you.

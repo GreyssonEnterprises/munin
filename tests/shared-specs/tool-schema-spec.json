@@ -1,0 +1,86 @@
+{
+  "spec_name": "tool-schema",
+  "version": "1.0.0",
+  "description": "Canonical ToolDefinition shape across platforms. All platforms must serialize tool definitions to this structure when sending to LLM providers.",
+  "canonical_shape": {
+    "name": {
+      "type": "string",
+      "description": "Stable function-call name the LLM uses to invoke the tool. Lowercase with underscores, 3-50 chars.",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Plain-English explanation of what the tool does. Max 500 chars.",
+      "required": true
+    },
+    "parameters": {
+      "type": "object",
+      "description": "JSON Schema object describing the tool's input parameters. Must be a parsed object, never a raw JSON string.",
+      "required": true,
+      "default": {}
+    }
+  },
+  "platform_notes": {
+    "android": "ToolDefinition.parameters is kotlinx.serialization.json.JsonObject. ToolRegistry parses from AgentTool.parametersSchema string at registration time.",
+    "ios": "ToolDefinition.parametersSchema is a String. Providers parse to dictionary when building API payloads. Future: align with parsed object representation.",
+    "sdk": "ToolManifest.parameters is Record<string, unknown>. This is the reference implementation."
+  },
+  "test_cases": [
+    {
+      "test_name": "valid_tool_with_parameters",
+      "description": "A tool with a standard JSON Schema parameters object",
+      "input": {
+        "name": "calculator",
+        "description": "Evaluate a math expression",
+        "parametersSchema": "{\"type\":\"object\",\"properties\":{\"expression\":{\"type\":\"string\",\"description\":\"Math expression to evaluate\"}},\"required\":[\"expression\"]}"
+      },
+      "expected_definition": {
+        "name": "calculator",
+        "description": "Evaluate a math expression",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "string",
+              "description": "Math expression to evaluate"
+            }
+          },
+          "required": ["expression"]
+        }
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "valid_tool_no_parameters",
+      "description": "A tool with empty parameters schema",
+      "input": {
+        "name": "get_time",
+        "description": "Get the current time",
+        "parametersSchema": "{}"
+      },
+      "expected_definition": {
+        "name": "get_time",
+        "description": "Get the current time",
+        "parameters": {}
+      },
+      "platform": "both"
+    },
+    {
+      "test_name": "malformed_schema_skipped",
+      "description": "A tool with invalid JSON in parametersSchema should be skipped by the registry, not crash",
+      "input": {
+        "name": "bad_tool",
+        "description": "This tool has broken schema",
+        "parametersSchema": "{not valid json"
+      },
+      "expected_behavior": "Tool is excluded from toolDefinitions() output. Warning is logged.",
+      "platform": "android"
+    },
+    {
+      "test_name": "parameters_is_object_not_string",
+      "description": "The serialized ToolDefinition must have parameters as a JSON object, never a string",
+      "validation": "typeof serialized.parameters === 'object' && serialized.parameters !== null && !Array.isArray(serialized.parameters)",
+      "platform": "both"
+    }
+  ]
+}

@@ -36,7 +36,9 @@ class ContextManager(
         return messages.sumOf { estimateTokens(it.content ?: "") + 4 } // +4 for role/format overhead
     }
 
-    /// Trim messages to fit within token budget, preserving system and recent messages.
+    /// Trim messages to fit within token budget, preserving the most recent messages.
+    /// Older messages are dropped first; once the budget is exhausted, all remaining
+    /// older messages are discarded to maintain strict recency ordering.
     fun trimToFit(
         messages: List<LLMMessage>,
         systemPrompt: String? = null,
@@ -45,17 +47,21 @@ class ContextManager(
         val systemTokens = if (systemPrompt != null) estimateTokens(systemPrompt) + 4 else 0
         var remaining = budget - systemTokens
 
-        if (remaining <= 0) return messages.takeLast(2)
+        if (remaining <= 0) return messages.takeLast(1)
 
-        // Always keep the most recent messages; trim from the middle
+        // Iterate from newest to oldest; stop when budget is exhausted
         val result = mutableListOf<LLMMessage>()
-        val reversed = messages.reversed()
 
-        for (msg in reversed) {
+        for (msg in messages.reversed()) {
             val cost = estimateTokens(msg.content ?: "") + 4
-            if (remaining - cost < 0) continue // Skip over-budget messages, keep trimming
+            if (remaining - cost < 0) break // Budget exhausted — drop this and all older messages
             remaining -= cost
             result.add(0, msg)
+        }
+
+        // Always include at least the most recent message
+        if (result.isEmpty() && messages.isNotEmpty()) {
+            result.add(messages.last())
         }
 
         return result

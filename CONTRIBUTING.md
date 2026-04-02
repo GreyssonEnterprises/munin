@@ -23,15 +23,15 @@ managed via Swift Package Manager.
 
 **Xcode UI:**
 ```bash
-open ios/PocketAgent.xcodeproj
+open ios/Munin.xcodeproj
 ```
-Select the `PocketAgent` scheme and any iOS 17+ simulator, then ⌘R.
+Select the `Munin` scheme and any iOS 17+ simulator, then ⌘R.
 
 **Command line:**
 ```bash
 xcodebuild \
-  -scheme PocketAgent \
-  -project ios/PocketAgent.xcodeproj \
+  -scheme Munin \
+  -project ios/Munin.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16e' \
   build
 ```
@@ -40,21 +40,21 @@ xcodebuild \
 
 ## Running Tests
 
-**Full suite (585 tests):**
+**Full suite (500+ tests):**
 ```bash
 xcodebuild test \
-  -scheme PocketAgent \
-  -project ios/PocketAgent.xcodeproj \
+  -scheme Munin \
+  -project ios/Munin.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16e'
 ```
 
 **Single test class:**
 ```bash
 xcodebuild test \
-  -scheme PocketAgent \
-  -project ios/PocketAgent.xcodeproj \
+  -scheme Munin \
+  -project ios/Munin.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16e' \
-  -only-testing PocketAgentTests/AgentLoopTests
+  -only-testing MuninTests/AgentLoopTests
 ```
 
 All tests must pass before opening a pull request.
@@ -75,7 +75,7 @@ All tests must pass before opening a pull request.
 
 ## Adding a Provider
 
-1. Create `ios/PocketAgent/Core/LLM/YourProvider.swift` conforming to
+1. Create `ios/Munin/Core/LLM/YourProvider.swift` conforming to
    `LLMProvider`.
 2. Implement `sendMessage(messages:tools:config:)` — stream `StreamChunk`
    values via an `AsyncThrowingStream`.
@@ -89,7 +89,7 @@ All tests must pass before opening a pull request.
 
 ## Adding a Tool
 
-1. Create `ios/PocketAgent/Core/Tools/YourTool.swift` conforming to
+1. Create `ios/Munin/Core/Tools/YourTool.swift` conforming to
    `AgentTool`. The `name` property must be a stable, lowercase identifier
    (e.g. `"web_search"`).
 2. Register the tool in `AppState.buildAgentLoop()` — call
@@ -109,8 +109,8 @@ device resources. See `LocationTool` for a reference implementation.
 - `docs/short-description` — documentation-only changes
 
 **Checklist before opening a PR:**
-- [ ] All 585 tests pass locally.
-- [ ] New logic is covered by unit tests in `PocketAgentTests/`.
+- [ ] All 500+ tests pass locally.
+- [ ] New logic is covered by unit tests in `MuninTests/`.
 - [ ] Doc comments added to any new public API.
 - [ ] No force unwraps, no `TODO` left in core logic.
 - [ ] PR description explains *why*, not just *what*.

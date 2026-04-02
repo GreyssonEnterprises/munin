@@ -43,7 +43,7 @@ class AnthropicProvider(
     private val httpClient: HttpClient,
     private val apiKey: String,
     private val baseUrl: String = "https://api.anthropic.com/v1",
-    private val defaultModel: String = "claude-sonnet-4-5-20250514",
+    private val defaultModel: String = "claude-sonnet-4-20250514",
 ) : LLMProvider {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -132,9 +132,9 @@ class AnthropicProvider(
 
     override suspend fun listModels(): List<LLMModel> {
         return listOf(
-            LLMModel("claude-opus-4-5-20250514", "Claude Opus 4.5", 200_000),
-            LLMModel("claude-sonnet-4-5-20250514", "Claude Sonnet 4.5", 200_000),
-            LLMModel("claude-haiku-4-5-20251001", "Claude Haiku 4.5", 200_000),
+            LLMModel("claude-opus-4-20250514", "Claude Opus 4", 200_000),
+            LLMModel("claude-sonnet-4-20250514", "Claude Sonnet 4", 200_000),
+            LLMModel("claude-haiku-3-5-20241022", "Claude Haiku 3.5", 200_000),
         )
     }
 
