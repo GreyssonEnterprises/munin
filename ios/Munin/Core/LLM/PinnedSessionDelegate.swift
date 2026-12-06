@@ -218,70 +218,115 @@ final class PinnedSessionDelegate: NSObject, URLSessionDelegate, @unchecked Send
 
     /// Extracts the SHA-256 hash of a certificate's SubjectPublicKeyInfo (SPKI).
     ///
-    /// Returns a Base64-encoded string, or `nil` if the key type is unsupported.
-    /// Supported key types: RSA-2048, RSA-4096, EC P-256.
+    /// Returns a Base64-encoded string, or `nil` if the certificate DER cannot be
+    /// parsed. The SPKI is taken directly from the certificate's ASN.1 DER encoding,
+    /// so pinning works for any public-key algorithm (RSA, EC, Ed25519, ML-DSA, …)
+    /// without per-algorithm header tables.
     ///
-    /// The SPKI is reconstructed by prepending the appropriate ASN.1 DER header to
-    /// the raw key bytes returned by `SecKeyCopyExternalRepresentation`. This approach
-    /// mirrors the technique used by TrustKit and Alamofire's ServerTrustEvaluation.
+    /// This matches the pin-generation pipeline documented above
+    /// (`openssl x509 -pubkey | openssl pkey -pubin -outform DER | openssl dgst -sha256`).
     static func spkiHash(for certificate: SecCertificate) -> String? {
-        guard let publicKey = SecCertificateCopyKey(certificate),
-              let keyData = SecKeyCopyExternalRepresentation(publicKey, nil) as Data? else {
+        let der = SecCertificateCopyData(certificate) as Data
+        return spkiHash(fromCertificateDER: der)
+    }
+
+    /// SHA-256 SPKI pin for a certificate's DER bytes. Exposed for unit tests.
+    static func spkiHash(fromCertificateDER der: Data) -> String? {
+        guard let spki = extractSubjectPublicKeyInfo(fromCertificateDER: der) else {
+            Log.network.warning("SPKI pin: failed to extract SubjectPublicKeyInfo from certificate DER")
             return nil
         }
-
-        guard let attrs = SecKeyCopyAttributes(publicKey) as? [CFString: Any],
-              let keyType = attrs[kSecAttrKeyType] as? String else {
-            return nil
-        }
-        let keySize = (attrs[kSecAttrKeySizeInBits] as? Int) ?? 0
-
-        guard let header = spkiHeader(keyType: keyType, keySize: keySize) else {
-            Log.network.warning("SPKI pin: unsupported key type '\(keyType, privacy: .public)' (\(keySize, privacy: .public)-bit)")
-            return nil
-        }
-
-        var spki = header
-        spki.append(keyData)
         let digest = SHA256.hash(data: spki)
         return Data(digest).base64EncodedString()
     }
 
-    // MARK: - ASN.1 SPKI Headers
-
-    // RSA-2048 SPKI header.
-    // Structure: SEQUENCE { SEQUENCE { OID rsaEncryption, NULL }, BIT STRING (0 unused bits) }
-    // Assumes a 270-byte PKCS#1 RSAPublicKey (standard 2048-bit key with 65537 exponent).
-    // Source: RFC 3279 §2.3.1
-    private static let rsa2048Header = Data([
-        0x30, 0x82, 0x01, 0x22, 0x30, 0x0d, 0x06, 0x09,
-        0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01,
-        0x01, 0x05, 0x00, 0x03, 0x82, 0x01, 0x0f, 0x00
-    ])
-
-    // RSA-4096 SPKI header. Assumes a 526-byte PKCS#1 RSAPublicKey.
-    private static let rsa4096Header = Data([
-        0x30, 0x82, 0x02, 0x22, 0x30, 0x0d, 0x06, 0x09,
-        0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01,
-        0x01, 0x05, 0x00, 0x03, 0x82, 0x02, 0x0f, 0x00
-    ])
-
-    // EC P-256 SPKI header.
-    // OIDs: ecPublicKey (1.2.840.10045.2.1) and prime256v1 (1.2.840.10045.3.1.7).
-    // BIT STRING assumes a 65-byte uncompressed point (04 || x || y). Source: RFC 5480.
-    private static let ecP256Header = Data([
-        0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, 0x86,
-        0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a,
-        0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07, 0x03,
-        0x42, 0x00
-    ])
-
-    private static func spkiHeader(keyType: String, keySize: Int) -> Data? {
-        if keyType == (kSecAttrKeyTypeRSA as String) {
-            return keySize <= 2048 ? rsa2048Header : rsa4096Header
-        } else if keyType == (kSecAttrKeyTypeECSECPrimeRandom as String) || keyType == (kSecAttrKeyTypeEC as String) {
-            return ecP256Header
+    /// Returns the DER-encoded `SubjectPublicKeyInfo` SEQUENCE from an X.509
+    /// certificate, or `nil` if the structure is malformed.
+    ///
+    /// Walks `Certificate → tbsCertificate → subjectPublicKeyInfo` per RFC 5280
+    /// without interpreting the key algorithm, so new key types keep working.
+    static func extractSubjectPublicKeyInfo(fromCertificateDER der: Data) -> Data? {
+        var offset = 0
+        guard let cert = try? ASN1.consumeSequence(der, offset: &offset),
+              offset == der.count else {
+            return nil
         }
-        return nil
+
+        var tbsOffset = 0
+        guard let tbs = try? ASN1.consumeSequence(cert, offset: &tbsOffset) else {
+            return nil
+        }
+
+        var cursor = 0
+        // version [0] EXPLICIT is optional (DEFAULT v1).
+        if cursor < tbs.count, tbs[cursor] == 0xa0 {
+            guard (try? ASN1.skipTLV(tbs, offset: &cursor)) != nil else { return nil }
+        }
+
+        // serialNumber (INTEGER), signature (AlgorithmIdentifier), issuer, validity, subject.
+        for _ in 0..<5 {
+            guard (try? ASN1.skipTLV(tbs, offset: &cursor)) != nil else { return nil }
+        }
+
+        // subjectPublicKeyInfo — return the full SEQUENCE TLV bytes.
+        let spkiStart = cursor
+        guard (try? ASN1.skipTLV(tbs, offset: &cursor)) != nil, cursor <= tbs.count else {
+            return nil
+        }
+        guard tbs[spkiStart] == 0x30 else { return nil }
+        return tbs.subdata(in: spkiStart..<cursor)
+    }
+}
+
+// MARK: - Minimal DER helpers
+
+/// Tiny ASN.1 DER reader used only for locating SubjectPublicKeyInfo.
+/// Intentionally rejects indefinite-length encodings (not used in X.509 certs).
+private enum ASN1 {
+    enum Error: Swift.Error {
+        case truncated
+        case indefiniteLength
+        case unexpectedTag(UInt8)
+    }
+
+    static func consumeSequence(_ data: Data, offset: inout Int) throws -> Data {
+        let tag = try readByte(data, offset: &offset)
+        guard tag == 0x30 else { throw Error.unexpectedTag(tag) }
+        let length = try readLength(data, offset: &offset)
+        let end = offset + length
+        guard end <= data.count else { throw Error.truncated }
+        let content = data.subdata(in: offset..<end)
+        offset = end
+        return content
+    }
+
+    static func skipTLV(_ data: Data, offset: inout Int) throws {
+        _ = try readByte(data, offset: &offset) // tag
+        let length = try readLength(data, offset: &offset)
+        let end = offset + length
+        guard end <= data.count else { throw Error.truncated }
+        offset = end
+    }
+
+    private static func readByte(_ data: Data, offset: inout Int) throws -> UInt8 {
+        guard offset < data.count else { throw Error.truncated }
+        let byte = data[offset]
+        offset += 1
+        return byte
+    }
+
+    private static func readLength(_ data: Data, offset: inout Int) throws -> Int {
+        let first = try readByte(data, offset: &offset)
+        if first & 0x80 == 0 {
+            return Int(first)
+        }
+        let count = Int(first & 0x7f)
+        guard count > 0 else { throw Error.indefiniteLength }
+        guard count <= 4, offset + count <= data.count else { throw Error.truncated }
+        var length = 0
+        for _ in 0..<count {
+            length = (length << 8) | Int(try readByte(data, offset: &offset))
+        }
+        return length
     }
 }
