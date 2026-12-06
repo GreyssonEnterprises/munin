@@ -208,6 +208,127 @@ final class PinnedSessionDelegateTests: XCTestCase {
             XCTAssertNotNil(delegate.hashExtractor)
         }
     }
+
+    // MARK: - Algorithm-Agnostic SPKI Hashing
+
+    /// RSA-2048 self-signed fixture. Pin must match
+    /// `openssl x509 -pubkey | openssl pkey -pubin -outform DER | openssl dgst -sha256 -binary | base64`.
+    func testSpkiHashMatchesOpenSSLForRSA2048() throws {
+        let der = try Self.certificateDER(Self.rsa2048CertificateBase64)
+        let hash = try XCTUnwrap(PinnedSessionDelegate.spkiHash(fromCertificateDER: der))
+        XCTAssertEqual(hash, Self.rsa2048ExpectedSPKIHash)
+
+        // SecCertificate path must agree (same bytes the URLSession delegate sees).
+        let cert = try XCTUnwrap(SecCertificateCreateWithData(nil, der as CFData))
+        XCTAssertEqual(PinnedSessionDelegate.spkiHash(for: cert), Self.rsa2048ExpectedSPKIHash)
+    }
+
+    /// EC P-256 fixture — previously covered by the hardcoded SPKI header table.
+    func testSpkiHashMatchesOpenSSLForECP256() throws {
+        let der = try Self.certificateDER(Self.ecP256CertificateBase64)
+        let hash = try XCTUnwrap(PinnedSessionDelegate.spkiHash(fromCertificateDER: der))
+        XCTAssertEqual(hash, Self.ecP256ExpectedSPKIHash)
+
+        let cert = try XCTUnwrap(SecCertificateCreateWithData(nil, der as CFData))
+        XCTAssertEqual(PinnedSessionDelegate.spkiHash(for: cert), Self.ecP256ExpectedSPKIHash)
+    }
+
+    /// Ed25519 stands in for any key type the old RSA/EC header tables rejected
+    /// (including future ML-DSA certificates). Pinning must still succeed.
+    func testSpkiHashWorksForUnknownKeyTypeEd25519() throws {
+        let der = try Self.certificateDER(Self.ed25519CertificateBase64)
+        let spki = try XCTUnwrap(
+            PinnedSessionDelegate.extractSubjectPublicKeyInfo(fromCertificateDER: der)
+        )
+        // Ed25519 SPKI is AlgorithmIdentifier + 32-byte key BIT STRING (44 bytes total).
+        XCTAssertEqual(spki.count, 44)
+
+        let hash = try XCTUnwrap(PinnedSessionDelegate.spkiHash(fromCertificateDER: der))
+        XCTAssertEqual(hash, Self.ed25519ExpectedSPKIHash)
+
+        let cert = try XCTUnwrap(SecCertificateCreateWithData(nil, der as CFData))
+        XCTAssertEqual(PinnedSessionDelegate.spkiHash(for: cert), Self.ed25519ExpectedSPKIHash)
+    }
+
+    func testSpkiHashReturnsNilForMalformedDER() {
+        XCTAssertNil(PinnedSessionDelegate.spkiHash(fromCertificateDER: Data([0x30, 0x03, 0x01, 0x02])))
+        XCTAssertNil(PinnedSessionDelegate.spkiHash(fromCertificateDER: Data()))
+        XCTAssertNil(PinnedSessionDelegate.extractSubjectPublicKeyInfo(fromCertificateDER: Data([0xff])))
+    }
+
+    func testPinMismatchIsDistinctFromExtractedHashes() throws {
+        // Fail-closed contract: extracted SPKI hashes are stable, and a configured
+        // pin that does not equal primary/backup must not be treated as a match.
+        let rsa = try XCTUnwrap(
+            PinnedSessionDelegate.spkiHash(fromCertificateDER: try Self.certificateDER(Self.rsa2048CertificateBase64))
+        )
+        let ec = try XCTUnwrap(
+            PinnedSessionDelegate.spkiHash(fromCertificateDER: try Self.certificateDER(Self.ecP256CertificateBase64))
+        )
+        let ed = try XCTUnwrap(
+            PinnedSessionDelegate.spkiHash(fromCertificateDER: try Self.certificateDER(Self.ed25519CertificateBase64))
+        )
+
+        let pins = PinnedSessionDelegate.PinConfig(
+            primaryHash: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            backupHash: "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="
+        )
+        XCTAssertNotEqual(rsa, pins.primaryHash)
+        XCTAssertNotEqual(rsa, pins.backupHash)
+        XCTAssertNotEqual(ec, pins.primaryHash)
+        XCTAssertNotEqual(ed, pins.primaryHash)
+        // Distinct key types must produce distinct pins.
+        XCTAssertNotEqual(rsa, ec)
+        XCTAssertNotEqual(rsa, ed)
+        XCTAssertNotEqual(ec, ed)
+    }
+
+    // MARK: - Certificate Fixtures
+
+    private static func certificateDER(_ base64: String) throws -> Data {
+        let compact = base64.filter { !$0.isWhitespace }
+        return try XCTUnwrap(Data(base64Encoded: compact))
+    }
+
+    private static let rsa2048ExpectedSPKIHash = "/XI3g6Jj6fg+9z0bnvyCIUPR9nBSh04yksAOjJ9ixlU="
+    private static let ecP256ExpectedSPKIHash = "duO0XKSFdIYIpkAO9Co/RaUAullNHI74NrYSMaEBWDE="
+    private static let ed25519ExpectedSPKIHash = "yYBe4WmhkC+zX8kT6x2lTwHgM2F1eXsnPKm++2o7wc0="
+
+    private static let rsa2048CertificateBase64 = """
+    MIIDETCCAfmgAwIBAgIUMKkJYF95fc16XVN69ETdhU4uymEwDQYJKoZIhvcNAQELBQAwGDEWMBQG
+    A1UEAwwNdGVzdC1yc2EtMjA0ODAeFw0yNjEyMDYxODEwMzZaFw0yNzEyMDYxODEwMzZaMBgxFjAU
+    BgNVBAMMDXRlc3QtcnNhLTIwNDgwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDc/1QB
+    WQumhYNp5xqPJFke4c/djAqqI4o5r1krK10ZVtrS1gFACZuhU2+GcWS/zn84cHFyc/RI8pxW4tI6
+    hLbiuaMI6nhyfAsb8jvJ7shlHMoWDeMmccyUNelhq0LGDRLfP6Wyy/aZzF0TwzTxsUXVqyLW1mnM
+    594rFkpi2cCK+Li9z9pOOQ7jySVvSt11fv2CsSDBbN03bX8mt6Oyf3HphBtuf2v9ZC4F62AYwTAw
+    tYGr+EeAJnwA/D7DZM+3Deh9J1hnilpHLEafz6aZJlpbtGnv4ADMwcnZEn6/ZLhVTx+vx3zGnqE5
+    wM1VIfVWvta+DfMutw8bfaxGUTZCajPFAgMBAAGjUzBRMB0GA1UdDgQWBBRl2NQmaYD2M+Onr6OC
+    rJLwZYBKKDAfBgNVHSMEGDAWgBRl2NQmaYD2M+Onr6OCrJLwZYBKKDAPBgNVHRMBAf8EBTADAQH/
+    MA0GCSqGSIb3DQEBCwUAA4IBAQCFiH8CnfCqcCWXo4H2vOHSnNBlvET/SceG6e+flreijnzo6qPl
+    wiZ2S+izYVgCBic2lJSym4E6Rl8QkSB0RQjpA+aTbiKNp8cu6i3e1guGke5kzjwnLvS7r5NA9BWs
+    MKdfgAgC3at7F7tFsdC6XtK+VKk+KhiXLWpuPhJJz74l1Yl78r3hBpBGIUJ43ko1CIwhBLkAvD11
+    o75ddRHSCF6UK6SQ2BdDeMA5HPvbHIKeeQFjc17kyeK+xilUt2XQlQkBhtt8qjpyAty5x7TWz+PY
+    G/iDAQpNjA6XGRWoptrtlu68+5G0mjvvXGx3vWJf+rTtPBhGj5JOh+YdSQAaOcnx
+    """
+
+    private static let ecP256CertificateBase64 = """
+    MIIBgzCCASmgAwIBAgIUYTPpERGVZUhlQlFTqhU29+VrkFcwCgYIKoZIzj0EAwIwFzEVMBMGA1UE
+    AwwMdGVzdC1lYy1wMjU2MB4XDTI2MTIwNjE4MTAzNloXDTI3MTIwNjE4MTAzNlowFzEVMBMGA1UE
+    AwwMdGVzdC1lYy1wMjU2MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAJysYAPQMwuP9qS3H9x
+    uljxlBmO7okABqV13rrCapsxVw8EX+Kd2uEt6sI20yBcFT3gCIFXiSeeOm0kxhnq8qNTMFEwHQYD
+    VR0OBBYEFK+xJ0EwrsRNSzDVrLG9s5+7N0o2MB8GA1UdIwQYMBaAFK+xJ0EwrsRNSzDVrLG9s5+7
+    N0o2MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIge/yT4stI3ormq5mtKIqSQjNt
+    GGyybepyqCzO1aKBRGUCIQDeBs0dwlglUQgMy2hCqc7hrQ/fzz1vswu6d6AhT+9YRA==
+    """
+
+    private static let ed25519CertificateBase64 = """
+    MIIBQjCB9aADAgECAhQMN0k+9zXp+FOYU1/kC7QEdZ+/7DAFBgMrZXAwFzEVMBMGA1UEAwwMdGVz
+    dC1lZDI1NTE5MB4XDTI2MTIwNjE4MTAzNloXDTI3MTIwNjE4MTAzNlowFzEVMBMGA1UEAwwMdGVz
+    dC1lZDI1NTE5MCowBQYDK2VwAyEAbTbi5G9eL+vJ9CLZMlCPQ+IJ42gV3GpQksJYXoQlKbmjUzBR
+    MB0GA1UdDgQWBBQkaYkjkZjlbOpNmd8nuswQRjmvmDAfBgNVHSMEGDAWgBQkaYkjkZjlbOpNmd8n
+    uswQRjmvmDAPBgNVHRMBAf8EBTADAQH/MAUGAytlcANBAKRVZskMUedrAukIHNoeNNGQ0eCIZsD3
+    +EyMFtjcogNw+Aliht2xZjiEciPKilbVQLSOEiUnat0qA7hjpfVtIQ8=
+    """
 }
 
 // MARK: - MockChallengeSender
